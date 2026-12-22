@@ -7,13 +7,13 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown, Ellipsis } from 'lucide-react';
 import { Band } from './Ribbon';
 import { openContextMenu, type MenuItem } from './ContextMenu';
-import { pressTool } from './pulldown';
+import { pressTool, shownPulldownTool, usePulldownActive } from './pulldown';
 import { cleanGroups, endsInModify, fitGroups, leaves } from '../app/cleanLook';
-import { useHiddenTools, useToolsDialogTab, visibleGroups } from '../app/hiddenTools';
+import { useHiddenTools, useToolsDialogTab } from '../app/hiddenTools';
 import { usePrefs } from '../app/prefs';
 import { useUi } from '../app/store';
 import { findTool } from '../platform/modules';
-import type { RibbonGroupDef, RibbonTabDef } from '../platform/module';
+import type { RibbonGroupDef, RibbonTabDef, ToolDef } from '../platform/module';
 
 /** A group's entries under More: its tools, a pulldown's one by one. */
 const entry = (g: RibbonGroupDef): MenuItem => ({
@@ -33,13 +33,16 @@ function byLabel(groups: RibbonGroupDef[]): RibbonGroupDef[] {
   return [...out.values()];
 }
 
-/** A group's shape without its buttons' work, for its width. */
+/** A group's shape without its buttons' work, for its width: the names and arrows the band shows now. */
 function GhostGroup({ group: g }: { group: RibbonGroupDef }) {
+  const tool = useUi((s) => s.tool);
+  const last = usePulldownActive();
+  const name = (t: ToolDef) => shownPulldownTool(t, tool, last).label;
   return (
     <div className="group">
       <div className="group-tools">
-        {g.tools.map((t) => <span key={t.id} className="tool"><i className="ghost-icon large" /><span>{t.label}</span></span>)}
-        {!!g.small?.length && <div className="small-tools">{g.small.map((t) => <span key={t.id} className="tool small"><i className="ghost-icon" /><span>{t.label}</span>{t.items?.length ? <i className="ghost-icon mark" /> : null}</span>)}</div>}
+        {g.tools.map((t) => <span key={t.id} className="tool"><i className="ghost-icon large" /><span>{name(t)}{t.items?.length && !t.split ? <i className="ghost-icon mark" /> : null}</span></span>)}
+        {!!g.small?.length && <div className="small-tools">{g.small.map((t) => <span key={t.id} className="tool small"><i className="ghost-icon" /><span>{name(t)}</span>{t.items?.length ? <i className="ghost-icon mark" /> : null}</span>)}</div>}
       </div>
       <div className="group-label">{g.label}</div>
     </div>
@@ -50,8 +53,7 @@ export function CleanBand({ tab }: { tab: RibbonTabDef }) {
   // A group shown only while something holds (`shown`): drawn again when the preferences change.
   usePrefs();
   const hidden = new Set(useHiddenTools((h) => h.ids));
-  const { shown, more } = cleanGroups({ ...tab, groups: tab.groups.filter((g) => g.shown?.() ?? true) }, findTool);
-  const groups = visibleGroups(shown, hidden), rest = visibleGroups(more, hidden);
+  const { shown: groups, more: rest } = cleanGroups({ ...tab, groups: tab.groups.filter((g) => g.shown?.() ?? true) }, findTool, hidden);
   const host = useRef<HTMLDivElement>(null);
   const ghosts = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<string>('');
@@ -89,7 +91,7 @@ export function CleanBand({ tab }: { tab: RibbonTabDef }) {
   return (
     <div className="clean-band" ref={host}>
       <Band tab={{ ...tab, groups: groups.filter((_, i) => on(i)) }} icons={false} end={moreButton} />
-      <div className="band-ghosts" ref={ghosts} aria-hidden>
+      <div className="band-ghosts" ref={ghosts} aria-hidden data-i18n-ctx={tab.i18nCtx}>
         {groups.map((g) => <GhostGroup key={g.label} group={g} />)}
         <span className="tool band-more"><i className="ghost-icon large" /><span>More<i className="ghost-icon mark" /></span></span>
       </div>

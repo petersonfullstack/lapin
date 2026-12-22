@@ -5,9 +5,10 @@
  */
 
 import { Building2, Compass, Layers, PenTool, Play, Route, Wrench } from 'lucide-react';
-import { choosePreset, chooseWorkspace, useInterface, visibleTabIds, WORKSPACE_IDS, WORKSPACE_LABELS, type InterfacePreset, type WorkspaceId } from '../app/interface';
+import { chooseWorkspace, useInterface, visibleTabIds, WORKSPACE_IDS, WORKSPACE_LABELS, type InterfacePreset, type WorkspaceId } from '../app/interface';
 import { NAV_STYLE_IDS, NAV_STYLES, type NavStyleId } from '../app/navStyle';
-import { setPrefs, turnOnFlowExtras, usePrefs } from '../app/prefs';
+import { setPrefs, usePrefs } from '../app/prefs';
+import { pickPreset, PRESET_NAMES } from './SavedLayouts';
 import { launchRoleSandbox } from '../app/onboarding';
 import { useSession } from '../engine/session';
 import { ribbonTabs } from '../platform/modules';
@@ -19,14 +20,6 @@ const ROLES: { id: WorkspaceId; title: string; note: string; icon: typeof Buildi
   { id: 'mep', title: 'MEP engineer', note: 'Pipes, ducts, equipment & systems', icon: Wrench },
   { id: 'drafting', title: 'Drafting 2D', note: 'CAD linework, dimensions & sheets', icon: PenTool },
   { id: 'all', title: 'All disciplines', note: 'Every tab & tool of this edition', icon: Compass },
-];
-
-const QUICK_PRESETS: { id: InterfacePreset; label: string }[] = [
-  { id: 'clean', label: 'Clean' },
-  { id: 'comfortable', label: 'Comfortable' },
-  { id: 'compact', label: 'Compact' },
-  { id: 'focus', label: 'Focus' },
-  { id: 'flow', label: 'Flow' },
 ];
 
 /** The workspaces as one choice, each with the tabs it shows here; the user's own only once it is made. */
@@ -83,9 +76,9 @@ export function RoleSelector() {
             <Play size={12} /><span>Guided sandbox</span>
           </button>
           <div className="role-pills" role="radiogroup" aria-label="Interface mode">
-            {QUICK_PRESETS.map((p) => (
-              <button type="button" key={p.id} role="radio" aria-checked={s.preset === p.id} className={`role-pill${s.preset === p.id ? ' on' : ''}`}
-                data-preset={p.id} onClick={() => { choosePreset(p.id); if (p.id === 'flow') turnOnFlowExtras(); }}>{p.label}</button>
+            {(Object.keys(PRESET_NAMES) as InterfacePreset[]).map((p) => (
+              <button type="button" key={p} role="radio" aria-checked={s.preset === p} className={`role-pill${s.preset === p ? ' on' : ''}`}
+                data-preset={p} onClick={() => pickPreset(p)}>{PRESET_NAMES[p]}</button>
             ))}
           </div>
           <label className="role-nav" title="Mouse navigation style">

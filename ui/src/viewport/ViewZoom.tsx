@@ -18,6 +18,17 @@ export function FitIcon() {
   return <button type="button" className="icon" data-testid="view-fit" aria-label="Fit the model (ZE: everything)" title="Fit the model (ZE: everything)" onClick={fit}><Maximize size={14} /></button>;
 }
 
+/** The zoom menu as an icon of a 2D view's toolbar, under its … (Clean). */
+export function ZoomIcon() {
+  const hasSelection = useUi((s) => s.selected.length > 0);
+  return (
+    <button type="button" className="icon" data-testid="toolbar-zoom" aria-label="Zoom" title="Zoom" aria-haspopup="menu" onClick={(e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      openContextMenu(r.left, r.bottom + 4, zoomMenuItems({ paper: true, hasSelection }, runCommand, () => { zoomHost()?.actual(); }));
+    }}><Search size={14} /></button>
+  );
+}
+
 export function ViewZoom({ paper = false }: { paper?: boolean }) {
   const hasSelection = useUi((s) => s.selected.length > 0);
   if (useClean() && paper) return null;

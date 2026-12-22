@@ -9,7 +9,7 @@
 import { useRenderLinks } from '../shell/renderLinks';
 import { confirmAction, phrase, promptText } from '../shell/prompts';
 import { forget3d } from '../viewport/viewState3d';
-import { brand } from '../platform/brand';
+import { brand, productInfo } from '../platform/brand';
 import { dismissAbsentExtensions, tellAbsentExtensions } from '../platform/extensions/absent';
 import { activeStorey, engine, engineInBrowser, execute, query, restartEngine, useSession } from './session';
 import { isSvgName, rasteriseSvg, svgRasterSize } from './svgRaster';
@@ -264,7 +264,9 @@ export interface NewStorey { name: string; elevation: number; height: number }
  */
 export function newProjectStoreys(given?: NewStorey[]): NewStorey[] | undefined {
   if (useLang.getState().lang === 'en') return given;
-  const storeys = given?.length ? given : [{ name: 'Foundations', elevation: -1.5, height: 1.5 }, { name: 'Ground floor', elevation: 0, height: 3 }, { name: 'First floor', elevation: 3, height: 3 }];
+  // The edition's own levels, when it says them (products/<id>.json), as the engine takes them.
+  const own = productInfo.storeys as NewStorey[] | null | undefined;
+  const storeys = given?.length ? given : own?.length ? own : [{ name: 'Foundations', elevation: -1.5, height: 1.5 }, { name: 'Ground floor', elevation: 0, height: 3 }, { name: 'First floor', elevation: 3, height: 3 }];
   return storeys.map((s) => {
     const n = /^Floor (\d+)$/.exec(s.name)?.[1];
     return { ...s, name: n ? t('Floor {n}', 'level').replace('{n}', n) : t(s.name, 'level') };

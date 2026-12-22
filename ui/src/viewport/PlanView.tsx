@@ -103,7 +103,7 @@ import type { Shape } from './cad/shapes';
 import { actualScale, clampPlanScale, planMaxScale, boundsOf, coreBounds, cropCorners, framing, middleDouble, popHistory, pushHistory, recall, remember, lockedView, noteLockSource, subscribeLockSource, useZoomHost, wheelGesture, wheelZoom, type Bounds, type View2, type ZoomHost } from './zoom';
 import { useFlatNavigator } from './useViewNavigator';
 import { ScaleChip, ScalePicker, StructurePicker } from './ScaleChip';
-import { FitIcon, ViewZoom } from './ViewZoom';
+import { FitIcon, ViewZoom, ZoomIcon } from './ViewZoom';
 import { DASHES, onPaper, planDetail, shownAt } from './planDetail';
 import { useLineTypes } from '../modules/core/lineTypes/lineTypes';
 import { arcFromCenterStartEnd, arcLength, arcOf, arcShape, arcTangentFrom, axisLine, circleFromTwoTangentsAndPoint, isArc, middle, riseThrough, tanTanThrough, tangentAt } from './arc';
@@ -1794,7 +1794,7 @@ export function PlanView() {
             };
             show(currentDxfProfile(profiles));
           }}><FileDown size={14} /><span className="small">DXF</span></button>}
-        {clean && <FitIcon />}
+        {clean && <><ZoomIcon /><FitIcon /></>}
         {controls.more}
       </div>
       <ViewZoom paper />

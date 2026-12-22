@@ -156,6 +156,9 @@ export const allTools = (): ToolDef[] => {
   return [...seen.values()];
 };
 
+/** The general tools (Move, Copy, Align, Array…) every modelling tab may carry: the modules' shared Modify group. */
+export const generalTools = (): ToolDef[] => modules.flatMap((m) => { const g = m.sharedGroups?.modify; return g ? [...g.tools, ...(g.small ?? [])] : []; });
+
 export const findTool = (id: string | null): ToolDef | null => (id ? allTools().find((t) => t.id === id) ?? null : null);
 
 /**

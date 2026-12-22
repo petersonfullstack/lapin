@@ -12,7 +12,7 @@ import { useUi } from '../app/store';
 import { ALWAYS_SHOWN_TABS, CHOICES, choosePart, moveTab, showTab, useInterface, visibleTabIds, type InterfaceParts, type InterfacePreset } from '../app/interface';
 import { WorkspacePicker } from './WorkspacePicker';
 import { QUICK_CONTROLS, setQuickShown, useStatusQuick, type QuickControl } from '../app/statusQuick';
-import { pickPreset, SavedLayoutsRow } from './SavedLayouts';
+import { pickPreset, PRESET_NAMES, SavedLayoutsRow } from './SavedLayouts';
 import { ribbonTabs } from '../platform/modules';
 import { setRibbonOpen, useRibbonOpen } from '../app/ribbonOpen';
 import { setPrefs, usePrefs, UI_TEXT_DEFAULT, UI_TEXT_MAX, UI_TEXT_MIN, UI_TEXT_STEP } from '../app/prefs';
@@ -26,12 +26,12 @@ import { setToolColumnOpen, useToolColumnShown } from './toolColumnState';
 import { LAYOUTS, layoutName, setLayout, usePanels, type LayoutName } from '../app/panels';
 import { LayoutStyleChoice } from './layoutParts';
 
-const PRESET_LABELS: Record<InterfacePreset, { label: string; note: string }> = {
-  clean: { label: 'Clean', note: 'The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.' },
-  comfortable: { label: 'Comfortable', note: 'The ribbon with names, a command line under each drawing, the HUD over the view.' },
-  compact: { label: 'Compact', note: 'An icon band, one status line for the prompt and the command line, the quick tools on the view’s edge.' },
-  focus: { label: 'Focus', note: 'The tabs and a command line: the ribbon drops from its tab, the panels hide (Tab brings them back).' },
-  flow: { label: 'Flow', note: 'Spatial view first: a dropdown ribbon, the side panels folded, both tool rails kept, and the Flow extras (Preferences → General).' },
+const PRESET_NOTES: Record<InterfacePreset, string> = {
+  clean: 'The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.',
+  comfortable: 'The ribbon with names, a command line under each drawing, the HUD over the view.',
+  compact: 'An icon band, one status line for the prompt and the command line, the quick tools on the view’s edge.',
+  focus: 'The tabs and a command line: the ribbon drops from its tab, the panels hide (Tab brings them back).',
+  flow: 'Spatial view first: a dropdown ribbon, the side panels folded, both tool rails kept, and the Flow extras (Preferences → General).',
 };
 
 const PARTS: { key: keyof InterfaceParts; label: string; choices: Record<string, string> }[] = [
@@ -90,9 +90,9 @@ export function InterfaceDialog() {
           <WorkspacePicker />
           <p className="muted small">The tabs it shows, in its order; the project stays one. A tab shown, hidden or moved below makes it your own workspace, kept for next time.</p>
           <div className="seg presets" role="radiogroup" aria-label="Mode">
-            {(Object.keys(PRESET_LABELS) as InterfacePreset[]).map((p) => (
+            {(Object.keys(PRESET_NAMES) as InterfacePreset[]).map((p) => (
               <button type="button" key={p} role="radio" aria-checked={s.preset === p} className={`seg-item${s.preset === p ? ' on' : ''}`} onClick={() => pickPreset(p)}>
-                <b>{PRESET_LABELS[p].label}</b><span className="muted small">{PRESET_LABELS[p].note}</span>
+                <b>{PRESET_NAMES[p]}</b><span className="muted small">{PRESET_NOTES[p]}</span>
               </button>
             ))}
           </div>

@@ -14,6 +14,9 @@ import { restoreBars, useBars } from './bars';
 import { restoreHiddenTools, useHiddenTools } from './hiddenTools';
 import { QUICK_CONTROLS, readQuick, setQuickShown, useStatusQuick } from './statusQuick';
 import { readLayoutStyle, setLayoutStyle, useLayoutStyle } from './layoutStyle';
+import { setMenusInsteadOfRibbon, useClassicMenus } from './classicMenus';
+import { setToolColumnOpen, toolColumnShown } from '../shell/toolColumnState';
+import { projectMapShown, setProjectMapOpen } from '../shell/projectMapState';
 import { readPrefs, setPrefs, usePrefs } from './prefs';
 
 export interface SavedLayout { name: string; state: Record<string, unknown> }
@@ -31,6 +34,9 @@ export function takeLayout(): Record<string, unknown> {
     hiddenTools: useHiddenTools.getState().ids,
     statusQuick: useStatusQuick.getState(),
     layoutStyle: useLayoutStyle.getState(),
+    menusInsteadOfRibbon: useClassicMenus.getState().insteadOfRibbon,
+    toolColumn: toolColumnShown(),
+    projectMap: projectMapShown(),
     prefs: { uiTextSize, compactProps, iconColours, iconPalette },
   });
 }
@@ -48,6 +54,9 @@ export function putLayout(state: Record<string, unknown>): void {
   const quick = readQuick(state.statusQuick);
   for (const c of QUICK_CONTROLS) setQuickShown(c, quick[c]);
   setLayoutStyle(readLayoutStyle(state.layoutStyle));
+  setMenusInsteadOfRibbon(state.menusInsteadOfRibbon === true);
+  if (toolColumnShown() !== (state.toolColumn === true)) setToolColumnOpen(state.toolColumn === true);
+  if (projectMapShown() !== (state.projectMap === true)) setProjectMapOpen(state.projectMap === true);
   const { uiTextSize, compactProps, iconColours, iconPalette } = readPrefs({ ...usePrefs.getState(), ...(state.prefs as object | undefined) });
   setPrefs({ uiTextSize, compactProps, iconColours, iconPalette });
 }

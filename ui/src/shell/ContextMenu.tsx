@@ -51,6 +51,20 @@ export function placeMenu(at: { x: number; y: number }, size: { w: number; h: nu
   return { x: fit(at.x, size.w, win.w), y: fit(at.y, size.h, win.h) };
 }
 
+/** A submenu that would run off the window's bottom, moved up as far as it needs (a long one scrolls: theme.css). */
+function keepInWindow(el: HTMLDivElement | null): void {
+  if (!el) return;
+  const place = () => {
+    el.style.marginTop = '';
+    const r = el.getBoundingClientRect();
+    const over = Math.min(r.bottom - (window.innerHeight - 6), r.top - 6);
+    if (over > 0) el.style.marginTop = `${-over}px`;
+  };
+  place();
+  // Again once its entries are in the interface's language, which may take more lines.
+  requestAnimationFrame(place);
+}
+
 export function ContextMenuHost() {
   const { at, items } = useContextMenu();
   const ref = useRef<HTMLDivElement>(null);
@@ -99,7 +113,7 @@ export function ContextMenuHost() {
             {it.submenu && <span className="context-keys">▸</span>}
           </button>
           {it.submenu && sub === i && (
-            <div className={`context-menu context-sub${(pos ?? at).x + 420 > window.innerWidth ? ' left' : ''}`} role="menu">
+            <div ref={keepInWindow} className={`context-menu context-sub${(pos ?? at).x + 420 > window.innerWidth ? ' left' : ''}`} role="menu">
               {it.submenu.map((x, j) => (
                 <button key={j} type="button" role="menuitem" className="context-item" disabled={x.disabled} onClick={() => { closeContextMenu(); x.onSelect(); }}>
                   <span className="context-icon">{x.checked ? '✓' : x.icon}</span>

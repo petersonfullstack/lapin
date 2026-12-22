@@ -6,7 +6,8 @@
 
 import type { RibbonGroupDef, RibbonTabDef, ToolDef } from '../platform/module';
 import { groupLayout } from './ribbonLayout';
-import { DEFAULT_BROWSER_WIDTH, setPanelWidth, usePanels } from './panels';
+import { visibleGroups } from './hiddenTools';
+import { DEFAULT_BROWSER_WIDTH, setBrowserWidth, usePanels } from './panels';
 import { setPrefs, usePrefs, UI_TEXT_DEFAULT, UI_TEXT_MIN } from './prefs';
 
 /** A group of the clean band by its tools' ids; an id the edition lacks is left out. */
@@ -36,14 +37,29 @@ const all = (g: RibbonGroupDef): ToolDef[] => [...g.tools, ...(g.small ?? [])];
 export const leaves = (t: ToolDef): ToolDef[] => (t.items?.length ? t.items.flatMap(leaves) : [t]);
 const isGeneral = (g: RibbonGroupDef) => all(g).some((t) => t.id === 'modify.move');
 
-/** A tab's groups as Clean arranges them: `shown` on the band (while they fit), `more` always under More. `find` resolves an id. */
-export function cleanGroups(tab: RibbonTabDef, find: (id: string) => ToolDef | null): { shown: RibbonGroupDef[]; more: RibbonGroupDef[] } {
-  const some = (ids: readonly string[]) => ids.map(find).filter((t): t is ToolDef => t !== null);
+/** A modelling tab with every general tool (`general`): their rail is off in Clean, so each discipline carries them itself. */
+export function withGeneral(tab: RibbonTabDef, general: readonly ToolDef[]): RibbonTabDef {
+  if (!MODELLING.has(tab.id) || tab.groups.some(isGeneral) || general.length === 0) return tab;
+  return { ...tab, groups: [...tab.groups, { label: MODIFY, tools: [], small: [...general] }] };
+}
+
+/** A tool of the clean band that stands on its tab inside another without being in its list: hidden with it. */
+const PART_OF: Record<string, readonly string[]> = { 'architecture.opening': arch('door', 'window', 'slabOpening', 'roofWindow', 'roofDormer') };
+
+/**
+ * A tab's groups as Clean arranges them: `shown` on the band (while they fit), `more` always under More. `find` resolves an id;
+ * `hidden`: the tools the user hid, a pulldown hidden taking its own with it.
+ */
+export function cleanGroups(full: RibbonTabDef, find: (id: string) => ToolDef | null, hidden: ReadonlySet<string> = new Set()): { shown: RibbonGroupDef[]; more: RibbonGroupDef[] } {
+  const tab = { ...full, groups: visibleGroups(full.groups, hidden) };
+  const left = new Set(tab.groups.flatMap(all).flatMap(leaves).map((t) => t.id));
+  const gone = new Set([...hidden, ...[...hidden].flatMap((id) => PART_OF[id] ?? []), ...full.groups.flatMap(all).flatMap(leaves).map((t) => t.id).filter((id) => !left.has(id))]);
+  const some = (ids: readonly string[]) => ids.filter((id) => !gone.has(id)).map(find).filter((t): t is ToolDef => t !== null);
   const curated = CLEAN_GROUPS[tab.id];
   const shown: RibbonGroupDef[] = curated
     ? curated.map((g) => ({ label: g.label, tools: some(g.tools), small: some(g.small), discipline: tab.groups.find((x) => x.label === g.label)?.discipline }))
-    : tab.groups.filter((g) => !isGeneral(g)).map((g) => ({ ...g, ...groupLayout(g, true) }));
-  if ((MODELLING.has(tab.id) || tab.groups.some(isGeneral)) && !shown.some((g) => g.label === MODIFY)) shown.push({ label: MODIFY, tools: [], small: some(MODIFY_SMALL) });
+    : tab.groups.filter((g) => !isGeneral(g)).map((g) => ({ ...g, ...groupLayout(g, true), named: undefined }));
+  if (tab.groups.some(isGeneral) && !shown.some((g) => g.label === MODIFY)) shown.push({ label: MODIFY, tools: [], small: some(MODIFY_SMALL) });
   const onBand = new Set(shown.flatMap(all).flatMap((t) => [t, ...leaves(t)]).map((t) => t.id));
   const more = tab.groups
     .map((g) => ({ ...g, tools: all(g).flatMap(leaves).filter((t) => !onBand.has(t.id)), small: [] }))
@@ -75,14 +91,29 @@ export const endsInModify = (groups: readonly RibbonGroupDef[]): boolean => grou
 const CLEAN_TEXT = UI_TEXT_MIN;
 const CLEAN_BROWSER = 290;
 
-/** The sizes Clean is drawn at, put on when it is chosen: only over the defaults, never over the user's own. */
-export function fitToClean(): void {
-  if (usePrefs.getState().uiTextSize === UI_TEXT_DEFAULT) setPrefs({ uiTextSize: CLEAN_TEXT });
-  if (usePanels.getState().browserWidth === DEFAULT_BROWSER_WIDTH) setPanelWidth('browser', CLEAN_BROWSER);
+const KEY = 'lapin.cleanSizes';
+/** Which of its sizes Clean put on: leaving it undoes those only, never a size the user already had. */
+interface Applied { text: boolean; browser: boolean }
+function storedApplied(): Applied {
+  // Nothing kept while Clean is on: its sizes were put on before this was noted.
+  try { const o = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Applied> | null; return { text: o?.text !== false, browser: o?.browser !== false }; } catch { return { text: true, browser: true }; }
+}
+let applied = storedApplied();
+function keepApplied(a: Applied): void {
+  applied = a;
+  try { localStorage.setItem(KEY, JSON.stringify(a)); } catch { /* kept for this session */ }
 }
 
-/** Leaving Clean, the defaults come back where its own sizes still are. */
+/** The sizes Clean is drawn at, put on when it is chosen: only over the defaults, never over the user's own. */
+export function fitToClean(): void {
+  const on = { text: usePrefs.getState().uiTextSize === UI_TEXT_DEFAULT, browser: usePanels.getState().browserWidth === DEFAULT_BROWSER_WIDTH };
+  if (on.text) setPrefs({ uiTextSize: CLEAN_TEXT });
+  if (on.browser) setBrowserWidth(CLEAN_BROWSER);
+  keepApplied(on);
+}
+
+/** Leaving Clean, the defaults come back where Clean put its own sizes and they still are. */
 export function leaveClean(): void {
-  if (usePrefs.getState().uiTextSize === CLEAN_TEXT) setPrefs({ uiTextSize: UI_TEXT_DEFAULT });
-  if (usePanels.getState().browserWidth === CLEAN_BROWSER) setPanelWidth('browser', DEFAULT_BROWSER_WIDTH);
+  if (applied.text && usePrefs.getState().uiTextSize === CLEAN_TEXT) setPrefs({ uiTextSize: UI_TEXT_DEFAULT });
+  if (applied.browser && usePanels.getState().browserWidth === CLEAN_BROWSER) setBrowserWidth(DEFAULT_BROWSER_WIDTH);
 }

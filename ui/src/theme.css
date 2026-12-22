@@ -1548,6 +1548,7 @@ input.invalid { outline: 1px solid var(--err); }
 .context-row { position: relative; display: flex; flex-direction: column; }
 .context-row > .context-item { width: 100%; }
 .context-sub { position: absolute; left: calc(100% - 2px); top: -4px; z-index: 61; }
+.context-sub { max-height: calc(100vh - 12px); overflow-y: auto; }
 .context-sub.left { left: auto; right: calc(100% - 2px); }
 .context-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 0; border-radius: 3px; background: none; color: var(--ink); text-align: start; cursor: pointer; font: inherit; }
 .context-item:hover:not(:disabled) { background: var(--accent-wash); color: var(--accent); }
@@ -4885,8 +4886,8 @@ html[data-ui-zoom] .dialog { zoom: var(--ui-zoom); max-width: calc((100vw - 32px
 .chrome-clean .status-file { flex: none; max-width: 40ch; }
 .chrome-clean .project-head { padding: 12px 34px 0 12px; }
 .project-head .project-name { font-weight: 700; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chrome-clean .status :is(.status-coords, .status-nav, .status-quick-item) { display: none; }
-.chrome-clean .view-toolbar:not(.all) :is([data-testid="plan-trace"], [data-testid="plan-lock-optout"], [data-testid="plan-trace-cycle"], [data-testid="plan-orientation"]:not(.on), [data-testid="plan-export-dxf"], [data-testid="view-scale"], [data-testid="view-structure"]) { display: none; }
+.chrome-clean .status:not(.all) :is(.status-coords, .status-nav, .status-quick-item) { display: none; }
+.chrome-clean .view-toolbar:not(.all, .sheet-toolbar) :is([data-testid="toolbar-zoom"], [data-testid="plan-trace"], [data-testid="plan-lock-optout"], [data-testid="plan-trace-cycle"], [data-testid="plan-orientation"]:not(.on), [data-testid="plan-export-dxf"], [data-testid="view-scale"], [data-testid="view-structure"]) { display: none; }
 .chrome-clean .cad-prompt:not(.all) :is([data-testid="snap-menu"], [data-testid="grid-only-toggle"]:not(.on), [data-testid="grid-step"], [data-testid="ucs-chip"]:not(.on), [data-testid="dyn-toggle"], [data-testid="thin-lines-toggle"], [data-testid="arc-centers-toggle"], [data-testid="constrain-toggle"]) { display: none; }
 .more-controls { margin: 0; flex: none; }
 .more-controls.on { color: var(--accent); }

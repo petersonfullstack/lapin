@@ -118,6 +118,9 @@ export function setPanelWidth(panel: PanelId, width: number): void {
   save();
 }
 
+/** The browser's own width, whichever panel gives its side's now. */
+export function setBrowserWidth(width: number): void { usePanels.setState({ browserWidth: clamp(width) }); save(); }
+
 export function setStackRatio(r: number): void { usePanels.setState({ stackRatio: clampRatio(r) }); save(); }
 
 /** Named arrangements, offered in View → Panels. */

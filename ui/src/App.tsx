@@ -15,6 +15,7 @@ import { beginPanelDrag, DockOverlay, FloatingPanel, useKeepFloatsInWindow } fro
 import { closeOverlay, columns, panelsOn, setPanelWidth, setStackRatio, type PanelId, type Side, showOverlay, showPropsTab, syncToolPropsTab, togglePanel, unfoldPropsIfWanted, usePanels, type PanelTab } from './app/panels';
 import { assistantAvailable } from './assistant/available';
 import { useClean, useInterface } from './app/interface';
+import { useMoreControls } from './shell/MoreControls';
 import './app/highlight';
 import { bindingText } from './app/commands';
 import { closePane, closeTab, focusPane, isTableView, notify, openTab, splitPane, tabKey, useUi, type ViewTab } from './app/store';
@@ -164,8 +165,9 @@ function StatusBar() {
   const healthOn = usePrefs((p) => p.healthRadar);
   const facts = useHudFacts();
   const merged = parts.commandLine === 'status';
+  const controls = useMoreControls();
   return (
-    <footer className={`status${merged ? ' line' : ''}`} data-testid={merged ? 'command-line' : undefined}>
+    <footer className={`status${merged ? ' line' : ''}${controls.all}`} data-testid={merged ? 'command-line' : undefined}>
       {merged
         ? <span className={`status-mode ${connected ? 'ok' : 'off'}`} title={connected ? 'Engine connected' : 'Engine offline'}>{facts.mode}</span>
         : <span className={connected ? 'ok' : 'off'}>{connected ? 'Engine connected' : 'Engine offline'}</span>}
@@ -187,6 +189,7 @@ function StatusBar() {
       <span>{elements} elements</span>
       <button type="button" className="status-link" title="The project's units: change them in Drafting standards → Project" onClick={() => openStandards('project')}>Units: {unitLabel(units) || units}</button>
       {!merged && <><span className="grow" /><span className="mods" title={`${productInfo.name} · ${modules.map((m) => m.id).join(' · ')}`}>{productInfo.name} · {modules.map((m) => m.id).join(' · ')}</span></>}
+      {controls.more}
     </footer>
   );
 }
@@ -230,6 +233,7 @@ function Notice() {
 
 /** A pane's tabs: every view opened so far (one list for the workspace), the pane's own marked; split, close, or open it in a window of its own (desktop). */
 function PaneTabs({ i }: { i: number }) {
+  const clean = useClean();
   const pane = useUi((s) => s.panes[i]);
   const count = useUi((s) => s.panes.length);
   const split = useUi((s) => s.split);
@@ -288,6 +292,7 @@ function PaneTabs({ i }: { i: number }) {
         })}
       </div>
       <span className="grow" />
+      {clean && role === 'main' && !isGuest() && <Plan3dButton size={13} />}
       {role === 'main' && count < 2 && (
         <>
           <button type="button" className="icon mini" title="Split: two views side by side" onClick={() => splitPane('row')}><Columns2 size={13} /></button>
@@ -323,13 +328,21 @@ function togglePlan3dSplit(): void {
   useQuickSplit.setState({ on: true });
 }
 
+/** Plan and 3D side by side, live: with the quick views, or beside the split buttons in Clean. */
+function Plan3dButton({ size = 14 }: { size?: number }) {
+  const split = useUi((s) => s.panes.length >= 2);
+  const ours = useQuickSplit((s) => s.on);
+  const on = split && ours;
+  return (
+    <button type="button" className={`icon mini${on ? ' on' : ''}`} data-testid="quick-view.split" aria-label={tr('Plan + 3D')} disabled={split && !ours}
+      title={on ? tr('Close split view') : tr('Plan + 3D live split view')} onClick={togglePlan3dSplit}>{size === 14 ? <Columns2 size={14} /> : <Box size={size} />}</button>
+  );
+}
+
 /** 3D, Section, Measure, Walk and Plan+3D in one click, before the view tabs (decision 458; plan-ux-game-like.md). */
 function QuickViews() {
   const tool = useUi((s) => s.tool);
   const walking = useWalk((s) => s.start !== null);
-  const split = useUi((s) => s.panes.length >= 2);
-  const ours = useQuickSplit((s) => s.on);
-  const splitOn = split && ours;
   const role = useUi((s) => s.windowRole);
   const missionsOpen = useOnboarding((s) => s.open);
   const clean = useClean();
@@ -353,10 +366,7 @@ function QuickViews() {
       {/* A Flow extra (Preferences → General): off, the quick views are as they were. */}
       {extras && <button type="button" className={`icon mini${walking ? ' on' : ''}`} data-testid="quick-view.walk" aria-label={tr('Walk in 3D')}
         title={tr('Walk in 3D (WASD, F to fly)')} onClick={toggleQuickWalk}><Footprints size={14} /></button>}
-      {extras && role === 'main' && !isGuest() && (
-        <button type="button" className={`icon mini${splitOn ? ' on' : ''}`} data-testid="quick-view.split" aria-label={tr('Plan + 3D')} disabled={split && !ours}
-          title={splitOn ? tr('Close split view') : tr('Plan + 3D live split view')} onClick={togglePlan3dSplit}><Columns2 size={14} /></button>
-      )}
+      {extras && role === 'main' && !isGuest() && <Plan3dButton />}
     </div>
   );
 }

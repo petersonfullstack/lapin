@@ -78,7 +78,7 @@ import { actualScale, boundsOf, framing, middleDouble, popHistory, pushHistory, 
 import { useFlatNavigator } from './useViewNavigator';
 import { ScaleChip, ScalePicker, StructurePicker } from './ScaleChip';
 import { KeyPlan } from './KeyPlan';
-import { FitIcon, ViewZoom } from './ViewZoom';
+import { FitIcon, ViewZoom, ZoomIcon } from './ViewZoom';
 import { useClean } from '../app/interface';
 import { useMoreControls } from '../shell/MoreControls';
 import { elementViewTurn, turnableElementView, turnItems } from './elementViewTurn';
@@ -549,7 +549,7 @@ export function DrawingView() {
             title="Turn view: turn this shop drawing view on screen and on its sheet"
             onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); openContextMenu(r.left, r.bottom + 4, turnItems(id, node)); }}><RotateCw size={14} /></button>
         )}
-        {clean && <FitIcon />}
+        {clean && <><ZoomIcon /><FitIcon /></>}
         {controls.more}
       </div>
       <ViewZoom paper />
