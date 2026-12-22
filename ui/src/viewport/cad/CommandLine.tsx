@@ -12,6 +12,7 @@ import { FILL_COMMANDS } from './drawFill';
 import { useShallow } from 'zustand/react/shallow';
 import { useUi } from '../../app/store';
 import { useInterface } from '../../app/interface';
+import { useMoreControls } from '../../shell/MoreControls';
 import { bindingText, useBindings } from '../../app/commands';
 import { toolHint } from '../../shell/ViewportHud';
 import { LiveBar } from '../LiveBox';
@@ -56,11 +57,12 @@ export function CadPrompt({ inline }: { inline?: boolean }) {
   const hint = promptHere ? toolHint(tool) : null;
   const twoD = view === 'plan' || view === 'drawing';
   const key = (id: string) => { const k = bindingText(id).split(', ')[0]; return k ? ` (${k})` : ''; };
+  const controls = useMoreControls();
   const root = useRef<HTMLDivElement>(null);
   // A click on the prompt gives the line the typing, as the ` key does (the way to its suggestions with the mouse).
   const take = () => { if (!step) useCad.setState({ takeAll: true }); };
   return (
-    <div ref={root} className={`cad-prompt${inline ? ' inline' : ''}${takeAll ? ' takeall' : ''}`} data-takeall={takeAll ? 'on' : undefined}>
+    <div ref={root} className={`cad-prompt${inline ? ' inline' : ''}${takeAll ? ' takeall' : ''}${controls.all}`} data-takeall={takeAll ? 'on' : undefined}>
       <CommandSuggest anchor={root} />
       <span className="cad-label" onClick={take}>{dragging ? <span data-testid="angle-lock-prompt">{t(dragging)}</span> : step ? `${command}: ${step.prompt}` : hint ?? 'Command'}</span>
       <span className="cad-buffer" onClick={take}>{buffer}<span className="caret" /></span>
@@ -96,6 +98,7 @@ export function CadPrompt({ inline }: { inline?: boolean }) {
           {ROLES.map((r) => <option key={r} value={r}>{roleLabel(r)}</option>)}
         </select>
       </>}
+      {controls.more}
     </div>
   );
 }

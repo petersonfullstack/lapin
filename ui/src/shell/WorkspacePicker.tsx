@@ -22,6 +22,7 @@ const ROLES: { id: WorkspaceId; title: string; note: string; icon: typeof Buildi
 ];
 
 const QUICK_PRESETS: { id: InterfacePreset; label: string }[] = [
+  { id: 'clean', label: 'Clean' },
   { id: 'comfortable', label: 'Comfortable' },
   { id: 'compact', label: 'Compact' },
   { id: 'focus', label: 'Focus' },

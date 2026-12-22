@@ -15,12 +15,15 @@ import { t } from '../i18n';
 import { openStandards } from '../modules/core/standardsTab';
 import { parseScale, scaleCommand, scaleOptions } from './viewScale';
 import { actualScale } from './zoom';
+import { useClean } from '../app/interface';
 
 export function ScaleChip({ pxPerMetre, scale, onActual }: { pxPerMetre: number; scale: number; onActual: () => void }) {
+  // Clean keeps the scale's own picker under the row's …: the chip says the scale too.
+  const clean = useClean();
   const pct = Math.round((pxPerMetre / actualScale(scale)) * 100);
   return (
     <button type="button" className="chip scale" title="Size on screen against paper · click for paper size (ZA)" onClick={onActual}>
-      {pct} %
+      {clean ? `${scaleText(scale)} · ` : ''}{pct} %
     </button>
   );
 }

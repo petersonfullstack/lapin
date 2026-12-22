@@ -8,10 +8,11 @@
 
 import { quickToggleTheme, setPrefs, usePrefs } from '../app/prefs';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ChevronDown, FolderOpen, Moon, Pin, PinOff, Printer, Redo2, Save, Search, Settings, Sun, Undo2 } from 'lucide-react';
+import { Check, ChevronDown, FolderOpen, Moon, Pin, PinOff, Printer, Redo2, Save, Search, Settings, Sun, Undo2 } from 'lucide-react';
 import { setRibbonOpen, useRibbonOpen } from '../app/ribbonOpen';
 import { HelpMenu } from './HelpMenu';
-import { TopMenu } from './TopMenus';
+import { MenuEntries, TopMenu, useMenuGroups } from './TopMenus';
+import { MENUS, type MenuId } from './menus';
 import { RichTooltip } from './RichTooltip';
 import { BrandName } from './BrandMark';
 import { useUi } from '../app/store';
@@ -25,8 +26,10 @@ import { isGuest } from '../engine/share';
 import { Participants } from './Sharing';
 import { MenuSub } from './MenuSub';
 import { useMenuOpen } from './openMenu';
-import { TabStrip, WorkspaceSwitch } from './TabStrip';
-import { useInterface, visibleTabIds } from '../app/interface';
+import { offeredWorkspaces, TabStrip, WorkspaceSwitch } from './TabStrip';
+import { LayoutItems } from './SavedLayouts';
+import { CleanBand } from './CleanBand';
+import { chooseWorkspace, useClean, useInterface, visibleTabIds, WORKSPACE_LABELS } from '../app/interface';
 import { hiddenCount, useHiddenTools, useToolsDialogTab, visibleGroups } from '../app/hiddenTools';
 import { MY_TAB, isMyTab, tabList, useMyTools } from '../app/myTools';
 import { placeOf, useRibbonDock } from '../app/ribbonDock';
@@ -61,12 +64,13 @@ function undoTitle(verb: 'Undo' | 'Redo', label: string | null | undefined, keys
 
 /**
  * The quick-access group beside the brand: Open, Save, Undo, Redo and Publish, icons only (forum topic 257). Their tooltips
- * carry the keys and, for Undo and Redo, the step; a guest of a shared session has no Open, Save or Publish.
+ * carry the keys and, for Undo and Redo, the step; a guest of a shared session has no Open, Save or Publish. Clean has Undo and
+ * Redo only (`steps`), at the row's end; the files are in File.
  */
-function QuickAccess() {
+function QuickAccess({ steps = false }: { steps?: boolean }) {
   const doc = useSession((s) => s.doc);
   useBindings();
-  const guest = isGuest();
+  const guest = steps || isGuest();
   const keys = (id: string) => bindingText(id).split(', ')[0];
   const plain = (verb: string, id: string) => { const k = keys(id); return `${verb}${k ? ` (${k})` : ''}`; };
   // An edit mode with its own undo (a sketch, the shell's draft) has no list: the engine's steps are not what its Undo takes.
@@ -117,7 +121,28 @@ function FileItems({ section, first, run }: { section: FileSection; first: boole
   );
 }
 
+/** One of the menus Clean leaves off the row (Edit, Project, Tools), as a submenu of File. */
+function MenuInFile({ menu, run }: { menu: MenuId; run: (f: () => unknown) => () => void }) {
+  const groups = useMenuGroups(menu);
+  return groups.length ? <MenuSub label={MENUS[menu].label}><MenuEntries groups={groups} onRun={(f) => run(f)()} /></MenuSub> : null;
+}
+
+/** What Clean leaves off the row, in File: the other menus and the workspaces. */
+function CleanMenus({ run }: { run: (f: () => unknown) => () => void }) {
+  const s = useInterface();
+  return (
+    <>
+      <div className="menu-sep" role="separator" />
+      {(Object.keys(MENUS) as MenuId[]).map((m) => <MenuInFile key={m} menu={m} run={run} />)}
+      <MenuSub label="Workspace">
+        {offeredWorkspaces(s).map((w) => <button type="button" role="menuitem" key={w} data-workspace={w} onClick={run(() => chooseWorkspace(w))}><span>{WORKSPACE_LABELS[w]}</span>{s.workspace === w && <Check size={13} aria-hidden />}</button>)}
+      </MenuSub>
+    </>
+  );
+}
+
 function FileMenu() {
+  const clean = useClean();
   const { open, set: setOpen, hover } = useMenuOpen('file');
   const run = (f: () => unknown) => () => { setOpen(false); void f(); };
   const sections = isGuest() ? GUEST_SECTIONS : hostSections();
@@ -127,6 +152,8 @@ function FileMenu() {
       {open && (
         <div className="menu" role="menu" onMouseLeave={() => setOpen(false)} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
           {sections.map((sec, i) => <FileItems key={i} section={sec} first={i === 0} run={run} />)}
+          {clean ? <CleanMenus run={run} /> : <div className="menu-sep" role="separator" />}
+          <MenuSub label="Layout"><LayoutItems run={run} /></MenuSub>
         </div>
       )}
     </span>
@@ -177,8 +204,8 @@ function GroupIcon({ tool, group, ...p }: { tool: ToolDef; group: RibbonGroupDef
   return <I {...p} />;
 }
 
-/** The band of the tab: large tools with their names and keys, or icons only. */
-export function Band({ tab: all, icons, onPicked, drop, flyout }: { tab: RibbonTabDef; icons: boolean; onPicked?: () => void; drop?: boolean; flyout?: boolean }) {
+/** The band of the tab: large tools with their names and keys, or icons only. `end` stands at its end in the ⚙'s place (Clean's More). */
+export function Band({ tab: all, icons, onPicked, drop, flyout, end }: { tab: RibbonTabDef; icons: boolean; onPicked?: () => void; drop?: boolean; flyout?: boolean; end?: React.ReactNode }) {
   const tool = useUi((s) => s.tool);
   const pulldownLast = usePulldownActive();
   // A tool that works for some selections only (`enabled`) is asked again as the selection or the model changes.
@@ -188,14 +215,16 @@ export function Band({ tab: all, icons, onPicked, drop, flyout }: { tab: RibbonT
   useRibbonTick((s) => s.tick);
   const off = (tl: ToolDef) => (tl.enabled ? !tl.enabled() : false);
   useBindings();
-  const [bandRef, tight] = useTight();
+  const [bandRef, wide] = useTight();
+  // Clean's band holds only what fits: its names always show.
+  const tight = wide && !end;
   // A group shown only while something holds (`shown`): drawn again when the preferences change (Developer extras).
   usePrefs();
   // The tools the user hid with the ⚙ (decision 2440) are left out here only: Commands…, the keys and the rails still reach them.
   const hiddenIds = useHiddenTools((h) => h.ids);
   const hidden = new Set(hiddenIds);
   const tab = { ...all, groups: visibleGroups(all.groups.filter((g) => g.shown?.() ?? true), hidden) };
-  const gear = <ToolsGear tab={all} count={hiddenCount(all, hidden)} onOpen={onPicked} />;
+  const gear = end ?? <ToolsGear tab={all} count={hiddenCount(all, hidden)} onOpen={onPicked} />;
   const press = (tl: ToolDef, el?: HTMLElement) => {
     pressTool(tl, el);
     if (!tl.items?.length || tl.split) {
@@ -304,7 +333,9 @@ export function useRibbonTabs(): { tabs: RibbonTabDef[]; own: RibbonTabDef[]; ta
   const [first, ...more] = tabList(mineTabs);
   // An edit scope's contextual tab (decision 3676) stands last, only while the scope is on.
   const contextual = useScope((st) => st.scope?.tab);
-  const tabs = [myTabDef(MY_TAB, first.label, -1), ...own, ...more.map((t, i) => myTabDef(t.id, t.label, 1000 + i)), ...(contextual ? [contextual] : [])];
+  // Clean shows the first My tools tab once it holds a tool.
+  const clean = useClean();
+  const tabs = [...(clean && first.groups.every((g) => g.items.length === 0) ? [] : [myTabDef(MY_TAB, first.label, -1)]), ...own, ...more.map((t, i) => myTabDef(t.id, t.label, 1000 + i)), ...(contextual ? [contextual] : [])];
   const tabId = useUi((s) => s.tab) ?? own[0]?.id;
   return { tabs, own, tab: tabs.find((t) => t.id === tabId) ?? own[0] ?? tabs[0] };
 }
@@ -318,6 +349,8 @@ export function Ribbon() {
   const menus = useMenusInsteadOfRibbon();
   // The menus are in the macOS menu bar (decision 3945): no menu strip in the window.
   const native = useNativeMenuActive();
+  // Clean (app/cleanLook.ts): File and the tabs, the search, Undo and Redo; the rest of the row is in File.
+  const clean = useClean() && !menus;
   const theme = useUi((s) => s.theme);
   const mode = useInterface((s) => s.parts.ribbon);
   // Forum topic 523: how the band looks when it opens, and the pin that keeps it open.
@@ -370,8 +403,8 @@ export function Ribbon() {
     <header className={`topbar ribbon-${mode}${side ? ' ribbon-side' : ''}${menus ? ' ribbon-menus' : ''}${keytips ? ' keytips' : ''}${keysAlways ? ' keys-always' : ''}`} ref={host}>
       <div className="tabs-row">
         <button type="button" className="brand" onClick={() => !isGuest() && useUi.setState({ screen: 'start' })} title="Start screen"><BrandName /></button>
-        <QuickAccess />
-        {native ? (menus ? null : <WorkspaceSwitch />) : menus ? <ClassicMenuBar /> : <>
+        {!clean && <QuickAccess />}
+        {clean ? (native ? null : <FileMenu />) : native ? (menus ? null : <WorkspaceSwitch />) : menus ? <ClassicMenuBar /> : <>
         {/* The menus File, Edit, Project and Tools stand in the tabs' row, before the tabs (the Help menu stays at its end with Ask Me). */}
         <FileMenu />
         <TopMenu menu="edit" />
@@ -387,10 +420,11 @@ export function Ribbon() {
         )}
         <Participants />
         <button type="button" className="search" onClick={() => useUi.setState({ dialog: 'palette' })}><Search size={14} />Commands… {paletteKeys && <kbd data-no-i18n>{paletteKeys.split(', ')[0]}</kbd>}</button>
+        {clean && <QuickAccess steps />}
         <button type="button" className="icon" title="Theme" onClick={() => { const next = quickToggleTheme(theme, usePrefs.getState().lastLight); setPrefs({ theme: next }); useUi.setState({ theme: next }); }}>{theme !== 'graphite' ? <Moon size={15} /> : <Sun size={15} />}</button>
         <HelpMenu />
       </div>
-      {tab && !side && !menus && mode === 'large' && (isMyTab(tab.id) ? <MyToolsBand key={tab.id} tabId={tab.id} icons={false} /> : <Band tab={tab} icons={false} />)}
+      {tab && !side && !menus && mode === 'large' && (isMyTab(tab.id) ? <MyToolsBand key={tab.id} tabId={tab.id} icons={false} /> : clean ? <CleanBand key={tab.id} tab={tab} /> : <Band tab={tab} icons={false} />)}
       {tab && !side && !menus && mode === 'icons' && (isMyTab(tab.id) ? <MyToolsBand key={tab.id} tabId={tab.id} icons /> : <Band tab={tab} icons />)}
       {tab && !side && !menus && pinned && (isMyTab(tab.id) ? <MyToolsBand key={tab.id} tabId={tab.id} icons={opened === 'icons'} /> : <Band tab={tab} icons={opened === 'icons'} />)}
       {tab && !side && !menus && mode === 'dropdown' && !pinned && dropped && (opened === 'icons'

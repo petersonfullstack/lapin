@@ -20072,6 +20072,24 @@ export const RU: Record<string, string> = {
   "Add free elevation": "Добавить свободный фасад",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Площадка: замкнутый контур (прямоугольник) вокруг неё; проступь внутри — площадка, какой бы глубины она ни была", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Граница: две стороны (линия без роли считается границей). Подступёнок: от одной стороны к другой. Площадка: замкнутый контур отмечает площадку; широкий промежуток между двумя подступёнками — тоже площадка.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Чистый",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Самое нужное: Файл и вкладки в одной строке, инструменты с названиями по ширине окна, остальные в «Ещё», быстрые инструменты плавают.",
+  "Every control": "Все элементы управления",
+  "The essentials": "Самое нужное",
+  "Saved layouts": "Сохранённые компоновки",
+  "Layout name": "Название компоновки",
+  "A layout has this name already. Replace it?": "Компоновка с таким названием уже есть. Заменить её?",
+  "Layout saved.": "Компоновка сохранена.",
+  "Keep the interface as it is now under this name": "Сохранить интерфейс в текущем виде под этим названием",
+  "Delete this saved layout?": "Удалить эту сохранённую компоновку?",
+  "Save this layout…": "Сохранить эту компоновку…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Панели, лента, вкладки, панели инструментов и размер текста в текущем виде, сохранённые под названием на этом компьютере.",
+  "More controls": "Другие элементы управления",
+  "level|Foundations": "Фундаменты",
+  "level|Ground floor": "Первый этаж",
+  "level|First floor": "Второй этаж",
+  "level|Floor {n}": "Этаж {n} над первым",
 };
 /** The Russian plural: one → n%10 = 1 and n%100 ≠ 11; few → n%10 in 2–4 and n%100 not in 12–14; many → the rest. */
 const form = (count: string, one: string, few: string, many: string) => {

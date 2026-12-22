@@ -6,12 +6,21 @@
 import { Maximize, Search } from 'lucide-react';
 import { runCommand } from '../app/commands';
 import { useUi } from '../app/store';
+import { useClean } from '../app/interface';
 import { openContextMenu } from '../shell/ContextMenu';
 import { zoomHost } from './zoom';
 import { zoomMenuItems } from './viewMenus';
 
+const fit = () => { const h = zoomHost(); if (h?.fitModel) h.fitModel(); else runCommand('app.zoomFit'); };
+
+/** Fit as an icon of a 2D view's toolbar (Clean, where the corner keeps nothing over the drawing). */
+export function FitIcon() {
+  return <button type="button" className="icon" data-testid="view-fit" aria-label="Fit the model (ZE: everything)" title="Fit the model (ZE: everything)" onClick={fit}><Maximize size={14} /></button>;
+}
+
 export function ViewZoom({ paper = false }: { paper?: boolean }) {
   const hasSelection = useUi((s) => s.selected.length > 0);
+  if (useClean() && paper) return null;
   return (
     <div className="view-zoom" data-testid="view-zoom">
       <button type="button" className="view-zoom-btn" data-testid="view-zoom-menu" aria-label="Zoom" title="Zoom" aria-haspopup="menu"
@@ -21,7 +30,7 @@ export function ViewZoom({ paper = false }: { paper?: boolean }) {
           openContextMenu(r.left, r.top - 2, zoomMenuItems({ paper, hasSelection }, runCommand, () => { zoomHost()?.actual(); }));
         }}><Search size={14} /><span>Zoom</span></button>
       <button type="button" className="view-zoom-btn" data-testid="view-fit" aria-label="Fit the model (ZE: everything)" title="Fit the model (ZE: everything)"
-        onClick={() => { const h = zoomHost(); if (h?.fitModel) h.fitModel(); else runCommand('app.zoomFit'); }}><Maximize size={14} /></button>
+        onClick={fit}><Maximize size={14} /></button>
     </div>
   );
 }

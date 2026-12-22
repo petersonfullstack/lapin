@@ -13875,6 +13875,24 @@ export const DE: Record<string, string> = {
   "Add free elevation": "Freie Ansicht hinzufügen",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Ein Podest: ein geschlossener Umriss (ein Rechteck) um es herum; der Auftritt darin ist ein Podest, gleich wie tief", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Grenze: die beiden Seiten (eine Linie ohne Rolle zählt als Grenze). Steigung: von einer Seite zur anderen. Podest: ein geschlossener Umriss markiert ein Podest; eine große Lücke zwischen zwei Steigungen ist ebenfalls eines.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Aufgeräumt",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Das Wesentliche: Datei und die Register in einer Zeile, benannte Werkzeuge, die ins Fenster passen, der Rest unter Mehr, die Schnellwerkzeuge schwebend.",
+  "Every control": "Alle Bedienelemente",
+  "The essentials": "Das Wesentliche",
+  "Saved layouts": "Gespeicherte Anordnungen",
+  "Layout name": "Name der Anordnung",
+  "A layout has this name already. Replace it?": "Eine Anordnung mit diesem Namen gibt es schon. Ersetzen?",
+  "Layout saved.": "Anordnung gespeichert.",
+  "Keep the interface as it is now under this name": "Die Oberfläche, wie sie jetzt ist, unter diesem Namen behalten",
+  "Delete this saved layout?": "Diese gespeicherte Anordnung löschen?",
+  "Save this layout…": "Diese Anordnung speichern…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Die Paneele, das Menüband, die Register, die Werkzeugleisten und die Textgröße, wie sie jetzt sind, unter einem Namen auf diesem Computer behalten.",
+  "More controls": "Weitere Bedienelemente",
+  "level|Foundations": "Gründung",
+  "level|Ground floor": "Erdgeschoss",
+  "level|First floor": "1. Obergeschoss",
+  "level|Floor {n}": "{n}. Obergeschoss",
 };
 
 const n = (count: string, one: string, many: string) => `${count} ${count === '1' ? one : many}`;

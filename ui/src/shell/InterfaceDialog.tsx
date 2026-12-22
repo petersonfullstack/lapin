@@ -1,5 +1,5 @@
 /**
- * View → Interface… (Ctrl+.): the three presets as one choice, and each part
+ * View → Interface… (Ctrl+.): the presets as one choice, the layouts kept under a name, and each part
  * of the interface on its own; a part changed on its own makes the choice
  * Custom. Above them, the workspace (decision 243); under them, the ribbon's
  * tabs as the workspace shows them, each shown, hidden or moved, which makes the
@@ -9,10 +9,10 @@
 
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useUi } from '../app/store';
-import { ALWAYS_SHOWN_TABS, CHOICES, choosePart, choosePreset, moveTab, showTab, useInterface, visibleTabIds, type InterfaceParts, type InterfacePreset } from '../app/interface';
+import { ALWAYS_SHOWN_TABS, CHOICES, choosePart, moveTab, showTab, useInterface, visibleTabIds, type InterfaceParts, type InterfacePreset } from '../app/interface';
 import { WorkspacePicker } from './WorkspacePicker';
 import { QUICK_CONTROLS, setQuickShown, useStatusQuick, type QuickControl } from '../app/statusQuick';
-import { turnOnFlowExtras } from '../app/prefs';
+import { pickPreset, SavedLayoutsRow } from './SavedLayouts';
 import { ribbonTabs } from '../platform/modules';
 import { setRibbonOpen, useRibbonOpen } from '../app/ribbonOpen';
 import { setPrefs, usePrefs, UI_TEXT_DEFAULT, UI_TEXT_MAX, UI_TEXT_MIN, UI_TEXT_STEP } from '../app/prefs';
@@ -27,6 +27,7 @@ import { LAYOUTS, layoutName, setLayout, usePanels, type LayoutName } from '../a
 import { LayoutStyleChoice } from './layoutParts';
 
 const PRESET_LABELS: Record<InterfacePreset, { label: string; note: string }> = {
+  clean: { label: 'Clean', note: 'The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.' },
   comfortable: { label: 'Comfortable', note: 'The ribbon with names, a command line under each drawing, the HUD over the view.' },
   compact: { label: 'Compact', note: 'An icon band, one status line for the prompt and the command line, the quick tools on the view’s edge.' },
   focus: { label: 'Focus', note: 'The tabs and a command line: the ribbon drops from its tab, the panels hide (Tab brings them back).' },
@@ -34,6 +35,7 @@ const PRESET_LABELS: Record<InterfacePreset, { label: string; note: string }> = 
 };
 
 const PARTS: { key: keyof InterfaceParts; label: string; choices: Record<string, string> }[] = [
+  { key: 'chrome', label: 'Controls', choices: { full: 'Every control', clean: 'The essentials' } },
   { key: 'ribbon', label: 'Ribbon', choices: { large: 'Large with names', icons: 'Icons only', dropdown: 'Opens from its tab' } },
   { key: 'quickTools', label: 'Quick tools', choices: { floating: 'Floating at the bottom', docked: 'A rail at the window’s left edge', off: 'Off (the number keys still work)' } },
   { key: 'rightRail', label: 'General tools', choices: { shown: 'A rail at the window’s right edge', off: 'Off' } },
@@ -89,13 +91,14 @@ export function InterfaceDialog() {
           <p className="muted small">The tabs it shows, in its order; the project stays one. A tab shown, hidden or moved below makes it your own workspace, kept for next time.</p>
           <div className="seg presets" role="radiogroup" aria-label="Mode">
             {(Object.keys(PRESET_LABELS) as InterfacePreset[]).map((p) => (
-              <button type="button" key={p} role="radio" aria-checked={s.preset === p} className={`seg-item${s.preset === p ? ' on' : ''}`} onClick={() => { choosePreset(p); if (p === 'flow') turnOnFlowExtras(); }}>
+              <button type="button" key={p} role="radio" aria-checked={s.preset === p} className={`seg-item${s.preset === p ? ' on' : ''}`} onClick={() => pickPreset(p)}>
                 <b>{PRESET_LABELS[p].label}</b><span className="muted small">{PRESET_LABELS[p].note}</span>
               </button>
             ))}
           </div>
           {s.preset === 'custom' && <p className="muted small">Custom: the parts below as you set them.</p>}
           <div className="interface-parts">
+            <SavedLayoutsRow />
             {PARTS.map((part) => (
               <div className="part-row" key={part.key}>
                 <span className="part-label">{part.label}</span>

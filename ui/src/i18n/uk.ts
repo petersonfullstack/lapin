@@ -20072,6 +20072,24 @@ export const UK: Record<string, string> = {
   "Add free elevation": "Додати вільний фасад",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Майданчик: замкнений контур (прямокутник) навколо нього; проступ усередині — майданчик, хоч би якої глибини він був", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Межа: дві сторони (лінія без ролі вважається межею). Підсходинка: від однієї сторони до іншої. Майданчик: замкнений контур позначає майданчик; широкий проміжок між двома підсходинками — теж майданчик.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Чистий",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Найпотрібніше: Файл і вкладки в одному рядку, інструменти з назвами за шириною вікна, решта в «Більше», швидкі інструменти плавають.",
+  "Every control": "Усі елементи керування",
+  "The essentials": "Найпотрібніше",
+  "Saved layouts": "Збережені компонування",
+  "Layout name": "Назва компонування",
+  "A layout has this name already. Replace it?": "Компонування з такою назвою вже є. Замінити його?",
+  "Layout saved.": "Компонування збережено.",
+  "Keep the interface as it is now under this name": "Зберегти інтерфейс у поточному вигляді під цією назвою",
+  "Delete this saved layout?": "Видалити це збережене компонування?",
+  "Save this layout…": "Зберегти це компонування…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Панелі, стрічка, вкладки, панелі інструментів і розмір тексту в поточному вигляді, збережені під назвою на цьому комп’ютері.",
+  "More controls": "Інші елементи керування",
+  "level|Foundations": "Фундаменти",
+  "level|Ground floor": "Перший поверх",
+  "level|First floor": "Другий поверх",
+  "level|Floor {n}": "Поверх {n} над першим",
 };
 /** The Ukrainian plural: 1 (not 11) → one; 2–4 (not 12–14) → few; else many. */
 const form = (count: string, one: string, few: string, many: string) => {

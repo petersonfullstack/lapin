@@ -103,7 +103,7 @@ import type { Shape } from './cad/shapes';
 import { actualScale, clampPlanScale, planMaxScale, boundsOf, coreBounds, cropCorners, framing, middleDouble, popHistory, pushHistory, recall, remember, lockedView, noteLockSource, subscribeLockSource, useZoomHost, wheelGesture, wheelZoom, type Bounds, type View2, type ZoomHost } from './zoom';
 import { useFlatNavigator } from './useViewNavigator';
 import { ScaleChip, ScalePicker, StructurePicker } from './ScaleChip';
-import { ViewZoom } from './ViewZoom';
+import { FitIcon, ViewZoom } from './ViewZoom';
 import { DASHES, onPaper, planDetail, shownAt } from './planDetail';
 import { useLineTypes } from '../modules/core/lineTypes/lineTypes';
 import { arcFromCenterStartEnd, arcLength, arcOf, arcShape, arcTangentFrom, axisLine, circleFromTwoTangentsAndPoint, isArc, middle, riseThrough, tanTanThrough, tangentAt } from './arc';
@@ -111,7 +111,8 @@ import { SmoothCurve } from './cad/smoothCurve';
 import { PICKED, arrivingDir, circleOutline, ellipseOutline, loopOf, pickOutline, rectangleOutline, rotatedRectangleOutline, rotatedWidth, tangentRise, useOutlineShape } from './outlineShape';
 import { useLang } from '../i18n';
 import { others, reportPresence, useShare } from '../engine/share';
-import { useInterface } from '../app/interface';
+import { useClean, useInterface } from '../app/interface';
+import { useMoreControls } from '../shell/MoreControls';
 import { missionTargets, useOnboarding } from '../app/onboarding';
 import { equalSpacingMagnets, storeyAnchorPoints } from './smartMagnets';
 
@@ -1690,6 +1691,8 @@ export function PlanView() {
     setPrefs({ lockPlanOptOut: out ? [...cur, key] : cur });
     if (!out) noteLockSource(key, view, usePrefs.getState().lockPlanOptOut);
   };
+  const clean = useClean();
+  const controls = useMoreControls();
   const showArcCenters = usePrefs((p) => p.showArcCenters);
   const magnets = useMemo(() => {
     if (!precisionTools || !hover || !tool?.gesture || !storey) return [];
@@ -1699,7 +1702,8 @@ export function PlanView() {
 
   return (
     <div className="view-pane">
-      <div className="view-toolbar">
+      <div className={`view-toolbar${controls.all}`}>
+        {clean && storey && <span className="view-title"><span>Plan</span> · <span data-no-i18n>{(ownPlan ? nodes.get(ownPlan)?.name : null) ?? storey.name}</span></span>}
 {(drawing?.lineworkOrphans?.length ?? 0) > 0 && ownPlan && (
           <button type="button" className="chip warn" title="The edges they were on are gone: remove them" onClick={() => void execute('view.lineworkReset', { id: ownPlan, orphans: true })}>
             {drawing!.lineworkOrphans!.length} line edit(s) lost their edge · clean
@@ -1790,6 +1794,8 @@ export function PlanView() {
             };
             show(currentDxfProfile(profiles));
           }}><FileDown size={14} /><span className="small">DXF</span></button>}
+        {clean && <FitIcon />}
+        {controls.more}
       </div>
       <ViewZoom paper />
       <KeyPlan mode="plan" frame={measured ? screenCorners(toWorld, size.w, size.h) : null} onLookAt={(p) => go({ ...view, cx: p.x, cy: p.y })} />

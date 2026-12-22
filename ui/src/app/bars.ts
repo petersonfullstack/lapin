@@ -31,6 +31,9 @@ function save(next: Bars) {
   try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* kept for this session */ }
 }
 
+/** The bars put as a saved layout has them. */
+export const restoreBars = (stored: unknown): void => save(parseBars(JSON.stringify(stored ?? null)));
+
 /** The documents' views, where the quick tools are hidden apart. */
 export const DOC_VIEWS = new Set(['sheet', 'schedule', 'gantt', 'estimate', 'costTime']);
 export const scopeOf = (view: string | null | undefined): BarScope => (view && DOC_VIEWS.has(view) ? 'docs' : 'model');

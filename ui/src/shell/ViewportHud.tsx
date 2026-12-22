@@ -11,7 +11,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { gridSnapStep, useGridScale, usePrefs } from '../app/prefs';
 import { useUi } from '../app/store';
 import { useCad } from '../viewport/cad/session';
-import { useInterface } from '../app/interface';
+import { useClean, useInterface } from '../app/interface';
 import { hint } from '../app/commands';
 import { t } from '../i18n';
 import { activateSlot, findTool, hotbarIds, putInSlot, quickSlot, resetSlots, swapSlots, typeSlot, typesOf, useToolTick } from '../platform/modules';
@@ -122,6 +122,7 @@ export function useHudFacts() {
 }
 
 export function ViewportHud() {
+  const clean = useClean();
   const tool = useUi((s) => s.tool);
   const parts = useInterface((s) => s.parts);
   const facts = useHudFacts();
@@ -193,7 +194,7 @@ export function ViewportHud() {
         </button>
       )}
       {floating && !hidden && (
-        <div className={`hotbar${docked ? ' docked' : ' named'}`} role="toolbar" aria-label="Quick tools">
+        <div className={`hotbar${docked ? ' docked' : clean ? '' : ' named'}`} role="toolbar" aria-label="Quick tools">
           {shown.map((id, i) => {
             const q = quickSlot(id);
             const t = q?.tool ?? null;
@@ -211,7 +212,7 @@ export function ViewportHud() {
                 draggable onDragStart={(e) => { e.dataTransfer.setData(SLOT_DRAG, String(i)); e.dataTransfer.effectAllowed = 'move'; }} {...target}>
                 <span className="slot-n">{i + 1}</span>
                 <t.icon size={docked ? 15 : 20} strokeWidth={1.5} />
-                {!docked && (q!.typeName ? <span className="slot-name" data-no-i18n>{q!.typeName}</span> : <span className="slot-name">{t.label}</span>)}
+                {!docked && !clean && (q!.typeName ? <span className="slot-name" data-no-i18n>{q!.typeName}</span> : <span className="slot-name">{t.label}</span>)}
               </button>
             );
           })}

@@ -13917,6 +13917,24 @@ export const ES: Record<string, string> = {
   "Add free elevation": "Añadir alzado libre",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Un descansillo: un contorno cerrado (un rectángulo) a su alrededor; la huella de dentro es un descansillo, sea cual sea su fondo", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Límite: los dos lados (una línea sin función cuenta como uno). Contrahuella: de un lado al otro. Descansillo: un contorno cerrado marca un descansillo; un hueco amplio entre dos contrahuellas también lo es.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Limpio",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Lo esencial: Archivo y las pestañas en una fila, herramientas con nombre que caben en la ventana y el resto en Más, las herramientas rápidas flotando.",
+  "Every control": "Todos los controles",
+  "The essentials": "Lo esencial",
+  "Saved layouts": "Disposiciones guardadas",
+  "Layout name": "Nombre de la disposición",
+  "A layout has this name already. Replace it?": "Ya hay una disposición con este nombre. ¿Reemplazarla?",
+  "Layout saved.": "Disposición guardada.",
+  "Keep the interface as it is now under this name": "Guardar la interfaz tal como está ahora con este nombre",
+  "Delete this saved layout?": "¿Eliminar esta disposición guardada?",
+  "Save this layout…": "Guardar esta disposición…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Los paneles, la cinta, las pestañas, las barras de herramientas y el tamaño del texto tal como están ahora, guardados con un nombre en este equipo.",
+  "More controls": "Más controles",
+  "level|Foundations": "Cimentación",
+  "level|Ground floor": "Planta baja",
+  "level|First floor": "Primera planta",
+  "level|Floor {n}": "Planta {n}",
 };
 
 const n = (count: string, one: string, many: string) => `${count} ${count === '1' ? one : many}`;

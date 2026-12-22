@@ -13879,6 +13879,24 @@ export const FR: Record<string, string> = {
   "Add free elevation": "Ajouter une élévation libre",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Un palier : un contour fermé (un rectangle) autour de lui ; la marche à l'intérieur est un palier, quelle que soit sa profondeur", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Limite : les deux côtés (une ligne sans rôle compte comme limite). Contremarche : d'un côté à l'autre. Palier : un contour fermé marque un palier ; un grand écart entre deux contremarches en est un aussi.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Épurée",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "L’essentiel : Fichier et les onglets sur une ligne, les outils nommés qui tiennent dans la fenêtre et le reste sous Plus, les outils rapides flottants.",
+  "Every control": "Toutes les commandes",
+  "The essentials": "L’essentiel",
+  "Saved layouts": "Dispositions enregistrées",
+  "Layout name": "Nom de la disposition",
+  "A layout has this name already. Replace it?": "Une disposition porte déjà ce nom. La remplacer ?",
+  "Layout saved.": "Disposition enregistrée.",
+  "Keep the interface as it is now under this name": "Garder l’interface telle qu’elle est sous ce nom",
+  "Delete this saved layout?": "Supprimer cette disposition enregistrée ?",
+  "Save this layout…": "Enregistrer cette disposition…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Les panneaux, le ruban, les onglets, les barres d’outils et la taille du texte tels qu’ils sont, gardés sous un nom sur cet ordinateur.",
+  "More controls": "Plus de commandes",
+  "level|Foundations": "Fondations",
+  "level|Ground floor": "Rez-de-chaussée",
+  "level|First floor": "Étage 1",
+  "level|Floor {n}": "Étage {n}",
 };
 
 const n = (count: string, one: string, many: string) => `${count} ${count === '0' || count === '1' ? one : many}`;

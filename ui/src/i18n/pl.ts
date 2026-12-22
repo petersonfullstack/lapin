@@ -13917,6 +13917,24 @@ export const PL: Record<string, string> = {
   "Add free elevation": "Dodaj elewację dowolną",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Spocznik: zamknięty obrys (prostokąt) wokół niego; stopień wewnątrz jest spocznikiem bez względu na głębokość", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Granica: dwa boki (linia bez roli liczy się jako granica). Podstopnica: od jednego boku do drugiego. Spocznik: zamknięty obrys oznacza spocznik; szeroka przerwa między dwiema podstopnicami też nim jest.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Przejrzysty",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "To, co najważniejsze: Plik i karty w jednym wierszu, nazwane narzędzia mieszczące się w oknie, reszta pod Więcej, szybkie narzędzia pływające.",
+  "Every control": "Wszystkie elementy",
+  "The essentials": "To, co najważniejsze",
+  "Saved layouts": "Zapisane układy",
+  "Layout name": "Nazwa układu",
+  "A layout has this name already. Replace it?": "Układ o tej nazwie już istnieje. Zastąpić go?",
+  "Layout saved.": "Układ zapisany.",
+  "Keep the interface as it is now under this name": "Zachowaj interfejs taki, jaki jest teraz, pod tą nazwą",
+  "Delete this saved layout?": "Usunąć ten zapisany układ?",
+  "Save this layout…": "Zapisz ten układ…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Panele, wstążka, karty, paski narzędzi i rozmiar tekstu takie, jakie są teraz, zachowane pod nazwą na tym komputerze.",
+  "More controls": "Więcej elementów",
+  "level|Foundations": "Fundamenty",
+  "level|Ground floor": "Parter",
+  "level|First floor": "Piętro 1",
+  "level|Floor {n}": "Piętro {n}",
 };
 /** The Polish plural: 1 → one; 2–4 (not 12–14) → few; else many. */
 const form = (count: string, one: string, few: string, many: string) => {

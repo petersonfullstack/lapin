@@ -78,6 +78,9 @@ function commit(next: RibbonDockState): void {
   try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* kept for this session */ }
 }
 
+/** The ribbon's places and the floating toolbars put as a saved layout has them. */
+export const restoreDock = (raw: unknown): void => commit(readDock(raw));
+
 export const placeOf = (s: RibbonDockState, workspace: string): RibbonPlace => s.place[workspace] ?? 'top';
 export const barOf = (s: RibbonDockState, workspace: string): FloatingBar | null => s.bars[workspace] ?? null;
 

@@ -13971,6 +13971,24 @@ export const LO: Record<string, string> = {
   "Add free elevation": "ເພີ່ມຮູບດ້ານອິດສະຫຼະ",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "ພື້ນພັກ: ເສັ້ນຂອບປິດ (ຮູບສີ່ແຈ) ອ້ອມມັນ; ຂັ້ນທີ່ຢູ່ພາຍໃນແມ່ນພື້ນພັກ, ບໍ່ວ່າຈະເລິກເທົ່າໃດ", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "ຂອບເຂດ: ສອງຂ້າງ (ເສັ້ນທີ່ບໍ່ມີບົດບາດນັບເປັນຂອບເຂດ). ລູກຕັ້ງ: ຈາກຂ້າງໜຶ່ງໄປອີກຂ້າງໜຶ່ງ. ພື້ນພັກ: ເສັ້ນຂອບປິດໝາຍພື້ນພັກ; ຊ່ອງກວ້າງລະຫວ່າງສອງລູກຕັ້ງກໍ່ເປັນພື້ນພັກເຊັ່ນກັນ.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "ສະອາດ",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "ສິ່ງຈຳເປັນ: ໄຟລ໌ ແລະ ແຖບຢູ່ແຖວດຽວ, ເຄື່ອງມືທີ່ມີຊື່ພໍດີກັບໜ້າຕ່າງ, ສ່ວນທີ່ເຫຼືອຢູ່ໃນເພີ່ມເຕີມ, ເຄື່ອງມືດ່ວນລອຍຢູ່.",
+  "Every control": "ທຸກປຸ່ມຄວບຄຸມ",
+  "The essentials": "ສິ່ງຈຳເປັນ",
+  "Saved layouts": "ຮູບແບບໜ້າຈໍທີ່ບັນທຶກໄວ້",
+  "Layout name": "ຊື່ຮູບແບບໜ້າຈໍ",
+  "A layout has this name already. Replace it?": "ມີຮູບແບບຊື່ນີ້ແລ້ວ. ແທນທີ່ບໍ?",
+  "Layout saved.": "ບັນທຶກຮູບແບບແລ້ວ.",
+  "Keep the interface as it is now under this name": "ເກັບໜ້າຈໍຕາມທີ່ເປັນຢູ່ໃນຊື່ນີ້",
+  "Delete this saved layout?": "ລຶບຮູບແບບທີ່ບັນທຶກນີ້ບໍ?",
+  "Save this layout…": "ບັນທຶກຮູບແບບນີ້…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "ແຜງ, ແຖບເຄື່ອງມື, ແຖບ, ແຖບເຄື່ອງມືລອຍ ແລະ ຂະໜາດຕົວໜັງສືຕາມທີ່ເປັນຢູ່, ເກັບໄວ້ໃນຊື່ໜຶ່ງໃນຄອມພິວເຕີນີ້.",
+  "More controls": "ປຸ່ມຄວບຄຸມເພີ່ມເຕີມ",
+  "level|Foundations": "ຮາກຖານ",
+  "level|Ground floor": "ຊັ້ນພື້ນດິນ",
+  "level|First floor": "ຊັ້ນ 1",
+  "level|Floor {n}": "ຊັ້ນ {n}",
 };
 
 /** Phrases with a number or a name in them. */

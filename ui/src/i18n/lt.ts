@@ -20062,6 +20062,24 @@ export const LT: Record<string, string> = {
   "Add free elevation": "Pridėti laisvą fasadą",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Aikštelė: uždaras kontūras (stačiakampis) aplink ją; viduje esanti pakopa yra aikštelė, kad ir kokio gylio", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Riba: dvi pusės (linija be vaidmens laikoma riba). Pakopos aukštis: nuo vienos pusės iki kitos. Aikštelė: uždaras kontūras pažymi aikštelę; didelis tarpas tarp dviejų pakopų aukščių taip pat yra aikštelė.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Švari",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Tai, kas svarbiausia: Failas ir kortelės vienoje eilutėje, įrankiai su pavadinimais, kiek telpa lange, kiti – Daugiau, greitieji įrankiai plaukiojantys.",
+  "Every control": "Visi valdikliai",
+  "The essentials": "Tai, kas svarbiausia",
+  "Saved layouts": "Išsaugoti išdėstymai",
+  "Layout name": "Išdėstymo pavadinimas",
+  "A layout has this name already. Replace it?": "Išdėstymas tokiu pavadinimu jau yra. Pakeisti jį?",
+  "Layout saved.": "Išdėstymas išsaugotas.",
+  "Keep the interface as it is now under this name": "Išsaugoti dabartinę sąsają šiuo pavadinimu",
+  "Delete this saved layout?": "Ištrinti šį išsaugotą išdėstymą?",
+  "Save this layout…": "Išsaugoti šį išdėstymą…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Skydeliai, juostelė, kortelės, įrankių juostos ir teksto dydis, kokie yra dabar, išsaugoti pavadinimu šiame kompiuteryje.",
+  "More controls": "Daugiau valdiklių",
+  "level|Foundations": "Pamatai",
+  "level|Ground floor": "Pirmas aukštas",
+  "level|First floor": "Antras aukštas",
+  "level|Floor {n}": "{n} aukštas virš pirmo",
 };
 
 /** The analysis' own messages inside the notes that carry them: the sentence patterns below, else the dictionary. */

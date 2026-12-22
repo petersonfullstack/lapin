@@ -53,25 +53,30 @@ export type PanelTab = 'project' | 'levels' | 'ifc' | 'assistant';
 const KEY = 'lapin.panels';
 export const MIN_WIDTH = 180, MAX_WIDTH = 640, RAIL = 36;
 const DEFAULTS: PanelsState = { browserSide: 'left', propsSide: 'right', stackRatio: 0.5, browserWidth: 250, propsWidth: 340, browserOpen: true, propsOpen: true };
+export const DEFAULT_BROWSER_WIDTH = DEFAULTS.browserWidth;
 
 function load(): PanelsState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return DEFAULTS;
-    const p = JSON.parse(raw) as Partial<PanelsState>;
-    return {
-      browserSide: p.browserSide === 'right' ? 'right' : 'left',
-      propsSide: p.propsSide === 'left' ? 'left' : 'right',
-      stackRatio: clampRatio(Number(p.stackRatio) || DEFAULTS.stackRatio),
-      propsFirst: p.propsFirst === true,
-      browserFloat: loadRect(p.browserFloat),
-      propsFloat: loadRect(p.propsFloat),
-      browserWidth: clamp(Number(p.browserWidth) || DEFAULTS.browserWidth),
-      propsWidth: clamp(Number(p.propsWidth) || DEFAULTS.propsWidth),
-      browserOpen: p.browserOpen !== false,
-      propsOpen: p.propsOpen !== false,
-    };
+    return raw ? readPanels(JSON.parse(raw)) : DEFAULTS;
   } catch { return DEFAULTS; }
+}
+
+/** The panels from what was kept (this start's, or a saved layout's); anything unreadable is the default. */
+export function readPanels(stored: unknown): PanelsState {
+  const p = (stored && typeof stored === 'object' ? stored : {}) as Partial<PanelsState>;
+  return {
+    browserSide: p.browserSide === 'right' ? 'right' : 'left',
+    propsSide: p.propsSide === 'left' ? 'left' : 'right',
+    stackRatio: clampRatio(Number(p.stackRatio) || DEFAULTS.stackRatio),
+    propsFirst: p.propsFirst === true,
+    browserFloat: loadRect(p.browserFloat),
+    propsFloat: loadRect(p.propsFloat),
+    browserWidth: clamp(Number(p.browserWidth) || DEFAULTS.browserWidth),
+    propsWidth: clamp(Number(p.propsWidth) || DEFAULTS.propsWidth),
+    browserOpen: p.browserOpen !== false,
+    propsOpen: p.propsOpen !== false,
+  };
 }
 
 function loadRect(r: unknown): FloatRect | null {
@@ -85,9 +90,20 @@ export const clamp = (w: number) => Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math
 
 export const usePanels = create<PanelsState>(() => load());
 
+/** What is kept of the panels: their places, sizes and folds (not what shows for a moment). */
+export function keptPanels(s: PanelsState = usePanels.getState()) {
+  const { browserWidth, propsWidth, browserOpen, propsOpen, browserSide, propsSide, stackRatio, propsFirst, browserFloat, propsFloat } = s;
+  return { browserWidth, propsWidth, browserOpen, propsOpen, browserSide, propsSide, stackRatio, propsFirst, browserFloat, propsFloat };
+}
+
 function save(): void {
-  const { browserWidth, propsWidth, browserOpen, propsOpen, browserSide, propsSide, stackRatio, propsFirst, browserFloat, propsFloat } = usePanels.getState();
-  try { localStorage.setItem(KEY, JSON.stringify({ browserWidth, propsWidth, browserOpen, propsOpen, browserSide, propsSide, stackRatio, propsFirst, browserFloat, propsFloat })); } catch { /* a convenience only */ }
+  try { localStorage.setItem(KEY, JSON.stringify(keptPanels())); } catch { /* a convenience only */ }
+}
+
+/** The panels put as a saved layout has them (`railsHidden`: Focus shows no rail). */
+export function restorePanels(stored: unknown, railsHidden: boolean): void {
+  usePanels.setState({ ...readPanels(stored), railsHidden, overlay: null });
+  save();
 }
 
 /** The panel whose width is its side's: the first open one when both stand on one side (they share the width). */

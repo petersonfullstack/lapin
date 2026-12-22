@@ -13878,6 +13878,24 @@ export const IT: Record<string, string> = {
   "Add free elevation": "Aggiungi prospetto libero",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Un pianerottolo: un contorno chiuso (un rettangolo) intorno; la pedata all'interno è un pianerottolo, qualunque sia la sua profondità", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Contorno: i due lati (una linea senza ruolo conta come contorno). Alzata: da un lato all'altro. Pianerottolo: un contorno chiuso segna un pianerottolo; anche un ampio spazio tra due alzate lo è.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Essenziale",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "L’essenziale: File e le schede su una riga, gli strumenti con nome che entrano nella finestra e il resto in Altro, gli strumenti rapidi fluttuanti.",
+  "Every control": "Tutti i comandi",
+  "The essentials": "L’essenziale",
+  "Saved layouts": "Disposizioni salvate",
+  "Layout name": "Nome della disposizione",
+  "A layout has this name already. Replace it?": "Esiste già una disposizione con questo nome. Sostituirla?",
+  "Layout saved.": "Disposizione salvata.",
+  "Keep the interface as it is now under this name": "Conserva l’interfaccia com’è ora con questo nome",
+  "Delete this saved layout?": "Eliminare questa disposizione salvata?",
+  "Save this layout…": "Salva questa disposizione…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "I pannelli, la barra multifunzione, le schede, le barre degli strumenti e la dimensione del testo come sono ora, conservati con un nome su questo computer.",
+  "More controls": "Altri comandi",
+  "level|Foundations": "Fondazioni",
+  "level|Ground floor": "Piano terra",
+  "level|First floor": "Primo piano",
+  "level|Floor {n}": "Piano {n}",
 };
 const n = (count: string, one: string, many: string) => `${count} ${count === '1' ? one : many}`;
 

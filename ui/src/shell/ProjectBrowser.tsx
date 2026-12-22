@@ -27,6 +27,8 @@ import { NEW_DRAFTING_VIEW_HINT, newDraftingView } from './draftingViews';
 import { GroupManager } from '../modules/core/GroupManager';
 import { useGroupManagerOpen } from '../modules/core/groupRows';
 import { openContextMenu } from './ContextMenu';
+import { useClean } from '../app/interface';
+import { projectTitle } from '../engine/files';
 import { toggleSection3d, useSection3d } from '../viewport/section3d';
 import { showLevelIn3d } from '../viewport/storeys3dActions';
 import { Catalog } from './Catalog';
@@ -101,7 +103,10 @@ export function ProjectBrowser({ show }: { show?: 'project' | 'levels' | 'ifc' }
   const levelsOnly = shown === 'levels';
   // The Project tab's segments (T6 part 3): a filter over the tree, All by default, remembered apart from the tab.
   const [kept_segment, setSegmentState] = useState<Segment>(() => { try { return readSegment(localStorage); } catch { return 'all'; } });
-  const segment: Segment = levelsOnly ? 'all' : kept_segment;
+  // Clean (app/cleanLook.ts): the project's name over the tabs, the whole tree without the filter; Library and Groups in the button's menu.
+  const clean = useClean();
+  const doc = useSession((s) => s.doc);
+  const segment: Segment = levelsOnly || clean ? 'all' : kept_segment;
   const pickSegment = (g: Segment) => { setSegmentState(g); try { writeSegment(localStorage, g); } catch { /* a convenience only */ } };
   const inSeg = (section: Parameters<typeof segmentShowsSection>[1]) => segmentShowsSection(segment, section);
   const pickTab = (t: 'project' | 'ifc' | 'catalog' | 'groups') => { setShown(undefined); setTab(t); try { localStorage.setItem(TAB_KEY, t); } catch { /* a convenience only */ } };
@@ -462,16 +467,26 @@ export function ProjectBrowser({ show }: { show?: 'project' | 'levels' | 'ifc' }
       {/* The project's name is in the window's title (forum topic 257); the head is the tab row, with the sets' settings at its end. */}
       {/* The tab row and the segments stay on top while the tree scrolls (in-app idea #292). */}
       <div className="browser-pinned" data-testid="browser-pinned">
+      {clean && <div className="panel-head project-head"><span className="eyebrow">Project</span><span className="project-name"><span data-no-i18n={doc?.path ? '' : undefined}>{doc?.path ? projectTitle(doc.path) : 'New project'}</span>{doc?.dirty ? ' •' : ''}</span></div>}
       <div className="panel-head browser-head">
         <div className="browser-tabs" role="tablist">
           <button type="button" role="tab" className={`browser-tab${tab === 'project' ? ' on' : ''}`} aria-selected={tab === 'project'} onClick={() => pickTab('project')}>Project</button>
           <button type="button" role="tab" className={`browser-tab${tab === 'ifc' ? ' on' : ''}`} aria-selected={tab === 'ifc'} onClick={() => pickTab('ifc')}>IFC</button>
-          <button type="button" role="tab" className={`browser-tab${tab === 'catalog' ? ' on' : ''}`} aria-selected={tab === 'catalog'} data-tab="catalog" onClick={() => pickTab('catalog')}>Library</button>
-          <button type="button" role="tab" className={`browser-tab${tab === 'groups' ? ' on' : ''}`} aria-selected={tab === 'groups'} data-tab="groups" title="Group Manager: the groups and linked files, shown, grey or invisible" onClick={() => pickTab('groups')}>Groups</button>
+          {(!clean || tab === 'catalog') && <button type="button" role="tab" className={`browser-tab${tab === 'catalog' ? ' on' : ''}`} aria-selected={tab === 'catalog'} data-tab="catalog" onClick={() => pickTab('catalog')}>Library</button>}
+          {(!clean || tab === 'groups') && <button type="button" role="tab" className={`browser-tab${tab === 'groups' ? ' on' : ''}`} aria-selected={tab === 'groups'} data-tab="groups" title="Group Manager: the groups and linked files, shown, grey or invisible" onClick={() => pickTab('groups')}>Groups</button>}
         </div>
-        <button type="button" className="icon mini" title="Organize the browser (sets)" onClick={() => useUi.setState({ dialog: 'browserSets' })}><Settings2 size={14} /></button>
+        <button type="button" className="icon mini" title="Organize the browser (sets)" onClick={(e) => {
+          const sets = () => useUi.setState({ dialog: 'browserSets' });
+          if (!clean) { sets(); return; }
+          const r = e.currentTarget.getBoundingClientRect();
+          openContextMenu(r.left, r.bottom + 2, [
+            { label: 'Library', onSelect: () => pickTab('catalog') },
+            { label: 'Groups', onSelect: () => pickTab('groups') },
+            { label: 'Organize the browser (sets)', onSelect: sets },
+          ]);
+        }}><Settings2 size={14} /></button>
       </div>
-        {tab === 'project' && !levelsOnly && <SegmentBar value={segment} onPick={pickSegment} />}
+        {tab === 'project' && !levelsOnly && !clean && <SegmentBar value={segment} onPick={pickSegment} />}
       </div>
       {tab === 'ifc' && <IfcTree />}
       {tab === 'catalog' && <Catalog />}

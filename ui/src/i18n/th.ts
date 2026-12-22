@@ -20094,6 +20094,24 @@ export const TH: Record<string, string> = {
   "Add free elevation": "เพิ่มรูปด้านอิสระ",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "ชานพัก: เส้นขอบปิด (สี่เหลี่ยม) รอบชานพัก ลูกนอนที่อยู่ภายในเป็นชานพักไม่ว่าจะลึกเท่าใด", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "ขอบเขต: สองด้าน (เส้นที่ไม่มีบทบาทนับเป็นขอบเขต) ลูกตั้ง: จากด้านหนึ่งไปอีกด้านหนึ่ง ชานพัก: เส้นขอบปิดใช้กำหนดชานพัก ช่องกว้างระหว่างลูกตั้งสองตัวก็เป็นชานพักเช่นกัน.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "เรียบง่าย",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "เฉพาะสิ่งจำเป็น: ไฟล์และแท็บอยู่ในแถวเดียว เครื่องมือพร้อมชื่อเท่าที่หน้าต่างแสดงได้ ที่เหลืออยู่ในเพิ่มเติม เครื่องมือด่วนลอยอยู่.",
+  "Every control": "ตัวควบคุมทั้งหมด",
+  "The essentials": "เฉพาะสิ่งจำเป็น",
+  "Saved layouts": "เค้าโครงที่บันทึกไว้",
+  "Layout name": "ชื่อเค้าโครง",
+  "A layout has this name already. Replace it?": "มีเค้าโครงชื่อนี้อยู่แล้ว ต้องการแทนที่หรือไม่?",
+  "Layout saved.": "บันทึกเค้าโครงแล้ว.",
+  "Keep the interface as it is now under this name": "เก็บหน้าจอตามที่เป็นอยู่ในชื่อนี้",
+  "Delete this saved layout?": "ลบเค้าโครงที่บันทึกนี้หรือไม่?",
+  "Save this layout…": "บันทึกเค้าโครงนี้…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "แผง ริบบอน แท็บ แถบเครื่องมือ และขนาดตัวอักษรตามที่เป็นอยู่ เก็บไว้ในชื่อหนึ่งบนคอมพิวเตอร์นี้.",
+  "More controls": "ตัวควบคุมเพิ่มเติม",
+  "level|Foundations": "ฐานราก",
+  "level|Ground floor": "ชั้นล่าง",
+  "level|First floor": "ชั้น 2",
+  "level|Floor {n}": "ชั้นที่ {n} เหนือชั้นล่าง",
 };
 
 /** Phrases with a number or a name in them. */

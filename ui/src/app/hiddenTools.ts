@@ -29,6 +29,9 @@ function keep(ids: string[]): void {
   try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch { /* kept for this session */ }
 }
 
+/** The hidden tools put as a saved layout has them. */
+export const restoreHiddenTools = (stored: unknown): void => keep(readHiddenTools(stored));
+
 /** Ids hidden (`hide`) or shown again. */
 export const withHidden = (ids: readonly string[], these: readonly string[], hide: boolean): string[] =>
   hide ? [...new Set([...ids, ...these])] : ids.filter((id) => !these.includes(id));

@@ -14,7 +14,7 @@ import { placeOf, useRibbonDock } from './app/ribbonDock';
 import { beginPanelDrag, DockOverlay, FloatingPanel, useKeepFloatsInWindow } from './shell/PanelDock';
 import { closeOverlay, columns, panelsOn, setPanelWidth, setStackRatio, type PanelId, type Side, showOverlay, showPropsTab, syncToolPropsTab, togglePanel, unfoldPropsIfWanted, usePanels, type PanelTab } from './app/panels';
 import { assistantAvailable } from './assistant/available';
-import { useInterface } from './app/interface';
+import { useClean, useInterface } from './app/interface';
 import './app/highlight';
 import { bindingText } from './app/commands';
 import { closePane, closeTab, focusPane, isTableView, notify, openTab, splitPane, tabKey, useUi, type ViewTab } from './app/store';
@@ -332,6 +332,7 @@ function QuickViews() {
   const splitOn = split && ours;
   const role = useUi((s) => s.windowRole);
   const missionsOpen = useOnboarding((s) => s.open);
+  const clean = useClean();
   // The missions that teach Walk and Plan + 3D show the buttons while they are open.
   const extras = usePrefs((p) => p.quickWalkSplit) || missionsOpen;
   const quick: { id: string; icon: ToolDef['icon']; hint: string }[] = [
@@ -340,7 +341,7 @@ function QuickViews() {
     { id: 'measure', icon: Ruler, hint: 'Measure' },
   ];
   return (
-    <div className="quick-views" role="group" aria-label={tr('Views')}>
+    clean && !missionsOpen ? null : <div className="quick-views" role="group" aria-label={tr('Views')}>
       {quick.map(({ id, icon: Icon, hint }) => {
         const def = findTool(id);
         if (!def) return null;
@@ -618,7 +619,7 @@ function Workspace() {
   const uiScale = usePrefs((p) => p.uiTextSize) / 100;
   useKeepFloatsInWindow();
   return (
-    <div className={`workspace ui-${ui.preset} rows-${ui.parts.rows}`}>
+    <div className={`workspace ui-${ui.preset} rows-${ui.parts.rows}${ui.parts.chrome === 'clean' ? ' chrome-clean' : ''}`}>
       {/* The optional layout's parts (app/layoutStyle.ts): nothing is drawn while it is off. */}
       <LayoutSlot at="aboveRibbon" />
       <Ribbon />

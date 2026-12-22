@@ -13910,6 +13910,24 @@ export const ZH: Record<string, string> = {
   "Add free elevation": "添加自由立面",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "平台：围绕它的闭合轮廓（矩形）；其中的踏步无论多深都是平台", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "边界：两条侧边（无角色的线也算边界）。踢面：从一侧到另一侧。平台：闭合轮廓标记平台；两条踢面之间的大间距也是平台。",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "简洁",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "只留必需：文件与选项卡同一行，带名称的工具按窗口宽度显示，其余在“更多”中，快捷工具浮动。",
+  "Every control": "全部控件",
+  "The essentials": "必需控件",
+  "Saved layouts": "已保存的布局",
+  "Layout name": "布局名称",
+  "A layout has this name already. Replace it?": "已有同名布局。要替换吗？",
+  "Layout saved.": "布局已保存。",
+  "Keep the interface as it is now under this name": "以此名称保留当前界面",
+  "Delete this saved layout?": "删除这个已保存的布局？",
+  "Save this layout…": "保存此布局…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "面板、功能区、选项卡、工具栏和文字大小的当前状态，以一个名称保存在本计算机上。",
+  "More controls": "更多控件",
+  "level|Foundations": "基础",
+  "level|Ground floor": "首层",
+  "level|First floor": "二层",
+  "level|Floor {n}": "第 {n} 层（首层以上）",
 };
 
 /** The nonlinear solve's and the buckling's messages, translated inside the notes that carry them (S5). */

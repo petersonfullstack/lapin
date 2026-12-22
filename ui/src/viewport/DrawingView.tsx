@@ -78,7 +78,9 @@ import { actualScale, boundsOf, framing, middleDouble, popHistory, pushHistory, 
 import { useFlatNavigator } from './useViewNavigator';
 import { ScaleChip, ScalePicker, StructurePicker } from './ScaleChip';
 import { KeyPlan } from './KeyPlan';
-import { ViewZoom } from './ViewZoom';
+import { FitIcon, ViewZoom } from './ViewZoom';
+import { useClean } from '../app/interface';
+import { useMoreControls } from '../shell/MoreControls';
 import { elementViewTurn, turnableElementView, turnItems } from './elementViewTurn';
 import { isPaperView, openSheetOf, sheetOfPaper } from './paperView';
 import { insetFrameOf, insetUnder as insetUnderMarks, PLACES_INSETS } from './insetMap';
@@ -92,6 +94,8 @@ type View = View2;
 const maxScaleOf = (id: string | null | undefined, kind?: unknown) => (isPaperView(id) || kind === 'paper' ? 400000 : 40000);
 
 export function DrawingView() {
+  const clean = useClean();
+  const controls = useMoreControls();
   const id = usePaneField('drawingViewId');
   const active = usePaneActive();
   const node = useSession((s) => (id ? s.nodes.get(id) : undefined));
@@ -515,7 +519,7 @@ export function DrawingView() {
 
   return (
     <div className="view-pane">
-      <div className="view-toolbar">
+      <div className={`view-toolbar${controls.all}`}>
         {paperSheet ? (
           <>
             {/* A sheet's paper (decision 620): what is drawn here prints on the sheet; its views are arranged on the sheet itself. */}
@@ -545,6 +549,8 @@ export function DrawingView() {
             title="Turn view: turn this shop drawing view on screen and on its sheet"
             onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); openContextMenu(r.left, r.bottom + 4, turnItems(id, node)); }}><RotateCw size={14} /></button>
         )}
+        {clean && <FitIcon />}
+        {controls.more}
       </div>
       <ViewZoom paper />
       {!paperSheet && node?.props.kind !== 'paper' && <KeyPlan mode="drawing" viewId={id} />}

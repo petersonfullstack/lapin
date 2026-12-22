@@ -13912,6 +13912,24 @@ export const DA: Record<string, string> = {
   "Add free elevation": "Tilføj fri facade",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "En repos: en lukket kontur (et rektangel) omkring den; trinnet indenfor er en repos, uanset dybde", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Grænse: de to sider (en linje uden rolle tæller som grænse). Stødtrin: fra den ene side til den anden. Repos: en lukket kontur markerer en repos; et stort mellemrum mellem to stødtrin er også en.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Enkel",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Det vigtigste: Fil og fanerne på én række, navngivne værktøjer der passer i vinduet, resten under Mere, hurtigværktøjerne svævende.",
+  "Every control": "Alle knapper",
+  "The essentials": "Det vigtigste",
+  "Saved layouts": "Gemte opstillinger",
+  "Layout name": "Opstillingens navn",
+  "A layout has this name already. Replace it?": "Der findes allerede en opstilling med dette navn. Erstat den?",
+  "Layout saved.": "Opstilling gemt.",
+  "Keep the interface as it is now under this name": "Behold grænsefladen, som den er nu, under dette navn",
+  "Delete this saved layout?": "Slet denne gemte opstilling?",
+  "Save this layout…": "Gem denne opstilling…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Panelerne, båndet, fanerne, værktøjslinjerne og tekststørrelsen, som de er nu, gemt under et navn på denne computer.",
+  "More controls": "Flere knapper",
+  "level|Foundations": "Fundamenter",
+  "level|Ground floor": "Stueetage",
+  "level|First floor": "1. sal",
+  "level|Floor {n}": "{n}. sal",
 };
 
 const n = (count: string, one: string, many: string) => `${count} ${count === '1' ? one : many}`;

@@ -1,6 +1,7 @@
 /**
  * How much interface stands around the view (View → Interface…, Ctrl+.):
- * three presets, Comfortable (the ribbon with names, a command line of its
+ * the presets, Clean (the default: one row with File and the tabs, named tools that fit the window with the rest under
+ * More, the quick tools floating, no rails), Comfortable (the ribbon with names, a command line of its
  * own, the HUD over the view), Compact (an icon band, one status line for
  * the prompt, the command line and the HUD, the quick tools docked on the
  * view's edge) and Focus (the tabs and a command line; the ribbon drops
@@ -16,9 +17,11 @@
 
 import { create } from 'zustand';
 
-export type InterfacePreset = 'comfortable' | 'compact' | 'focus' | 'flow';
+export type InterfacePreset = 'clean' | 'comfortable' | 'compact' | 'focus' | 'flow';
 
 export interface InterfaceParts {
+  /** Every control around the view, or the essentials: the others one click away (File, More, …), none taken out (app/cleanLook.ts). */
+  chrome: 'full' | 'clean';
   /** Large tools with their names, icons only, or a band that opens from its tab. */
   ribbon: 'large' | 'icons' | 'dropdown';
   /** The quick tools: floating at the bottom of the view (1–9), docked as a rail at the window's left edge, left of the project browser (the default since decision 358, a rail since decision 2430), or off (the number keys still work). */
@@ -42,14 +45,16 @@ export interface InterfaceParts {
 }
 
 export const PRESETS: Record<InterfacePreset, InterfaceParts> = {
-  comfortable: { ribbon: 'large', quickTools: 'docked', rightRail: 'shown', commandLine: 'own', hud: 'over', prompt: 'banner', keyPlan: 'shown', panels: 'docked', rows: 'normal', keyTips: 'alt' },
-  compact: { ribbon: 'icons', quickTools: 'docked', rightRail: 'shown', commandLine: 'status', hud: 'status', prompt: 'commandLine', keyPlan: 'button', panels: 'browserRail', rows: 'dense', keyTips: 'alt' },
-  focus: { ribbon: 'dropdown', quickTools: 'docked', rightRail: 'shown', commandLine: 'status', hud: 'status', prompt: 'commandLine', keyPlan: 'button', panels: 'hidden', rows: 'dense', keyTips: 'alt' },
-  flow: { ribbon: 'dropdown', quickTools: 'docked', rightRail: 'shown', commandLine: 'status', hud: 'over', prompt: 'banner', keyPlan: 'button', panels: 'bothRail', rows: 'normal', keyTips: 'alt' },
+  clean: { chrome: 'clean', ribbon: 'large', quickTools: 'floating', rightRail: 'off', commandLine: 'own', hud: 'over', prompt: 'banner', keyPlan: 'shown', panels: 'docked', rows: 'normal', keyTips: 'alt' },
+  comfortable: { chrome: 'full', ribbon: 'large', quickTools: 'docked', rightRail: 'shown', commandLine: 'own', hud: 'over', prompt: 'banner', keyPlan: 'shown', panels: 'docked', rows: 'normal', keyTips: 'alt' },
+  compact: { chrome: 'full', ribbon: 'icons', quickTools: 'docked', rightRail: 'shown', commandLine: 'status', hud: 'status', prompt: 'commandLine', keyPlan: 'button', panels: 'browserRail', rows: 'dense', keyTips: 'alt' },
+  focus: { chrome: 'full', ribbon: 'dropdown', quickTools: 'docked', rightRail: 'shown', commandLine: 'status', hud: 'status', prompt: 'commandLine', keyPlan: 'button', panels: 'hidden', rows: 'dense', keyTips: 'alt' },
+  flow: { chrome: 'full', ribbon: 'dropdown', quickTools: 'docked', rightRail: 'shown', commandLine: 'status', hud: 'over', prompt: 'banner', keyPlan: 'button', panels: 'bothRail', rows: 'normal', keyTips: 'alt' },
 };
 
 /** Each part's choices, in the order the dialog shows them. */
 export const CHOICES: { [K in keyof InterfaceParts]: readonly InterfaceParts[K][] } = {
+  chrome: ['full', 'clean'],
   ribbon: ['large', 'icons', 'dropdown'],
   quickTools: ['floating', 'docked', 'off'],
   rightRail: ['shown', 'off'],
@@ -104,8 +109,10 @@ export interface InterfaceSettings {
  * Before 4 Flow floated the quick tools and was the first start's default; now every preset docks them and the first start is Comfortable
  * (decision 2620), so Flow kept exactly as it was (the user chose it: a start nobody chose is never kept) gets the rail docked once.
  * The floating bar stays a part the user can pick; a part chosen by hand (any other combination) is left alone.
+ * Before 5 Comfortable was the first start's default; now it is Clean, so Comfortable kept exactly as it was moves to it once
+ * (chosen again later, it stays).
  */
-export const INTERFACE_REV = 4;
+export const INTERFACE_REV = 5;
 
 /** A tab as the ribbon has it: its id and its place among the others. */
 export interface TabRef { id: string; order: number }
@@ -164,7 +171,7 @@ export function withTabMoved(s: InterfaceSettings, tab: string, by: -1 | 1, avai
   return { ...s, workspace: 'mine', mine };
 }
 
-/** Where Lapin runs (kept for callers; since decision 881 every first start is Comfortable, whatever the window). */
+/** Where Lapin runs (kept for callers; every first start is Clean, whatever the window). */
 export interface InterfaceEnv { web: boolean; height: number }
 
 /** The settings from what was kept (anything unreadable left out), else the default for where Lapin runs. */
@@ -190,12 +197,20 @@ export function initialSettings(stored: unknown, env: InterfaceEnv): InterfaceSe
     else if (rev < 3 && parts.rightRail === 'off' && (['focus', 'flow'] as const).some((p) => same({ ...PRESETS[p], rightRail: 'off' }, parts))) parts.rightRail = 'shown';
     // Kept before revision 4 as the old Flow, its quick tools floating: the preset as it is now, the rail docked (a floating bar picked by hand in a custom mix stays).
     if (rev < 4 && parts.quickTools === 'floating' && same({ ...PRESETS.flow, quickTools: 'floating' }, parts)) parts.quickTools = 'docked';
+    // Kept before revision 5 as Comfortable, the default until then: Clean, the default now.
+    if (rev < 5 && presetOf(parts) === 'comfortable') return { preset: 'clean', parts: { ...PRESETS.clean }, chosen: true, ...tabs };
     return { preset: presetOf(parts), parts, chosen: true, ...tabs };
   }
-  // Until the user chooses, Lapin starts in Comfortable (decision 2620, before it was Flow, decision 881): the full interface with both rails.
+  // Until the user chooses, Lapin starts in Clean (before it was Comfortable, decision 2620).
   void env;
-  return { preset: 'comfortable', parts: { ...PRESETS.comfortable }, chosen: false, ...tabs };
+  return { preset: 'clean', parts: { ...PRESETS.clean }, chosen: false, ...tabs };
 }
+
+/** Whether what was kept is from before Clean was the default (or nothing was kept): its text size and widths are put on once. */
+export const beforeClean = (stored: unknown): boolean => {
+  const rev = (stored as { rev?: unknown } | null)?.rev;
+  return typeof rev !== 'number' || rev < 5;
+};
 
 const KEY = 'lapin.interface';
 
@@ -211,6 +226,10 @@ function env(): InterfaceEnv {
 }
 
 export const useInterface = create<InterfaceSettings>(() => initialSettings(readStored(), env()));
+/** This start is the first one in Clean on this computer (app/commands.ts fits the panels and the text size to it). */
+export const firstCleanStart = beforeClean(readStored()) && useInterface.getState().parts.chrome === 'clean';
+/** Whether the interface shows the essentials only. */
+export const useClean = (): boolean => useInterface((s) => s.parts.chrome === 'clean');
 
 /** Settings chosen by the user: kept, and handed to whoever applies them (the panels). */
 const listeners: ((s: InterfaceSettings, before: InterfaceSettings) => void)[] = [];

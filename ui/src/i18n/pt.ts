@@ -6521,7 +6521,7 @@ export const PT: Record<string, string> = {
   "Type's size": "Tamanho do tipo", "Back to its type's width and height: it follows the type again": "Voltar à largura e altura do seu tipo: segue de novo o tipo",
   'Centred (the type’s)': 'Centrado (o do tipo)',
   'Where the frame sits across the wall; its type’s unless set here': 'Onde fica o aro na espessura da parede; o do tipo, se não for alterado aqui',
-  'Layout': 'Disposição',
+  'Layout': 'Layout',
   'Leg length from the back wall': 'Comprimento do braço a partir da parede do fundo',
   'Second leg length': 'Comprimento do segundo braço',
   'Aisle between the runs': 'Corredor entre as linhas',
@@ -13915,6 +13915,24 @@ export const PT: Record<string, string> = {
   "Add free elevation": "Adicionar elevação livre",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Um patamar: um contorno fechado (um retângulo) ao redor dele; o piso dentro é um patamar, qualquer que seja sua profundidade", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Limite: os dois lados (uma linha sem função conta como limite). Espelho: de um lado ao outro. Patamar: um contorno fechado marca um patamar; um vão largo entre dois espelhos também é um.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Limpo",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "O essencial: Arquivo e as abas em uma linha, ferramentas com nome que cabem na janela e o resto em Mais, as ferramentas rápidas flutuando.",
+  "Every control": "Todos os controles",
+  "The essentials": "O essencial",
+  "Saved layouts": "Layouts salvos",
+  "Layout name": "Nome do layout",
+  "A layout has this name already. Replace it?": "Já existe um layout com este nome. Substituir?",
+  "Layout saved.": "Layout salvo.",
+  "Keep the interface as it is now under this name": "Guardar a interface como está agora com este nome",
+  "Delete this saved layout?": "Excluir este layout salvo?",
+  "Save this layout…": "Salvar este layout…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Os painéis, a faixa, as abas, as barras de ferramentas e o tamanho do texto como estão agora, guardados com um nome neste computador.",
+  "More controls": "Mais controles",
+  "level|Foundations": "Fundações",
+  "level|Ground floor": "Térreo",
+  "level|First floor": "1º pavimento",
+  "level|Floor {n}": "{n}º pavimento",
 };
 const n = (count: string, one: string, many: string) => `${count} ${count === '1' ? one : many}`;
 

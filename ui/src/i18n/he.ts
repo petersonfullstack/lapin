@@ -20194,6 +20194,24 @@ export const HE: Record<string, string> = {
   "Add free elevation": "הוספת חזית חופשית",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "משטח ביניים: קו מתאר סגור (מלבן) סביבו; השלח שבתוכו הוא משטח ביניים, יהיה עומקו אשר יהיה", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "גבול: שני הצדדים (קו ללא תפקיד נחשב גבול). רום: מצד אחד לשני. משטח ביניים: קו מתאר סגור מסמן משטח ביניים; גם מרווח רחב בין שני רומים הוא משטח ביניים.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "נקי",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "הדברים החיוניים: קובץ והכרטיסיות בשורה אחת, כלים עם שמות לפי רוחב החלון והשאר תחת עוד, הכלים המהירים צפים.",
+  "Every control": "כל הפקדים",
+  "The essentials": "הדברים החיוניים",
+  "Saved layouts": "פריסות שמורות",
+  "Layout name": "שם הפריסה",
+  "A layout has this name already. Replace it?": "כבר קיימת פריסה בשם הזה. להחליף אותה?",
+  "Layout saved.": "הפריסה נשמרה.",
+  "Keep the interface as it is now under this name": "שמירת הממשק כפי שהוא עכשיו בשם הזה",
+  "Delete this saved layout?": "למחוק את הפריסה השמורה הזאת?",
+  "Save this layout…": "שמירת הפריסה הזאת…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "החלוניות, הרצועה, הכרטיסיות, סרגלי הכלים וגודל הטקסט כפי שהם עכשיו, שמורים בשם במחשב הזה.",
+  "More controls": "פקדים נוספים",
+  "level|Foundations": "יסודות",
+  "level|Ground floor": "קומת קרקע",
+  "level|First floor": "קומה 1",
+  "level|Floor {n}": "קומה {n}",
 };
 
 const S5_MESSAGES: [RegExp, (m: RegExpExecArray) => string][] = [

@@ -20037,6 +20037,24 @@ export const EL: Record<string, string> = {
   "Add free elevation": "Προσθήκη ελεύθερης όψης",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Πλατύσκαλο: ένα κλειστό περίγραμμα (ορθογώνιο) γύρω του· το πάτημα μέσα του είναι πλατύσκαλο, όποιο κι αν είναι το βάθος του", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Όριο: οι δύο πλευρές (μια γραμμή χωρίς ρόλο μετρά ως όριο). Ρίχτι: από τη μία πλευρά στην άλλη. Πλατύσκαλο: ένα κλειστό περίγραμμα σημειώνει πλατύσκαλο· ένα μεγάλο κενό ανάμεσα σε δύο ρίχτια είναι επίσης πλατύσκαλο.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Καθαρή",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Τα απαραίτητα: Αρχείο και καρτέλες σε μία γραμμή, εργαλεία με όνομα που χωρούν στο παράθυρο και τα υπόλοιπα στα Περισσότερα, τα γρήγορα εργαλεία αιωρούμενα.",
+  "Every control": "Όλα τα στοιχεία ελέγχου",
+  "The essentials": "Τα απαραίτητα",
+  "Saved layouts": "Αποθηκευμένες διατάξεις",
+  "Layout name": "Όνομα διάταξης",
+  "A layout has this name already. Replace it?": "Υπάρχει ήδη διάταξη με αυτό το όνομα. Αντικατάσταση?",
+  "Layout saved.": "Η διάταξη αποθηκεύτηκε.",
+  "Keep the interface as it is now under this name": "Διατήρηση του περιβάλλοντος όπως είναι τώρα με αυτό το όνομα",
+  "Delete this saved layout?": "Διαγραφή αυτής της αποθηκευμένης διάταξης?",
+  "Save this layout…": "Αποθήκευση αυτής της διάταξης…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Τα πλαίσια, η κορδέλα, οι καρτέλες, οι γραμμές εργαλείων και το μέγεθος κειμένου όπως είναι τώρα, αποθηκευμένα με όνομα σε αυτόν τον υπολογιστή.",
+  "More controls": "Περισσότερα στοιχεία ελέγχου",
+  "level|Foundations": "Θεμελιώσεις",
+  "level|Ground floor": "Ισόγειο",
+  "level|First floor": "1ος όροφος",
+  "level|Floor {n}": "{n}ος όροφος",
 };
 
 /** The nonlinear solve's and the buckling's messages, translated inside the notes that carry them (S5). */

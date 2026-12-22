@@ -6,7 +6,7 @@
 
 import { useLayoutEffect, useRef, useState, type DragEvent } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { ALWAYS_SHOWN_TABS, chooseWorkspace, useInterface, visibleTabIds, WORKSPACE_IDS, WORKSPACE_LABELS, type WorkspaceId } from '../app/interface';
+import { ALWAYS_SHOWN_TABS, chooseWorkspace, useInterface, visibleTabIds, WORKSPACE_IDS, WORKSPACE_LABELS, type InterfaceSettings, type WorkspaceId } from '../app/interface';
 import { ribbonTabs } from '../platform/modules';
 import { useUi } from '../app/store';
 import { openContextMenu, type MenuItem } from './ContextMenu';
@@ -15,11 +15,16 @@ import { addToMyTools, carriesTool, deleteCustomTab, newCustomTab, openMyToolsDi
 import { NameEdit } from './NameEdit';
 import type { RibbonTabDef } from '../platform/module';
 
+/** The workspaces offered: each discipline with tabs in this edition, all, the user's own once made. */
+export const offeredWorkspaces = (s: InterfaceSettings): WorkspaceId[] => {
+  const all = ribbonTabs();
+  return WORKSPACE_IDS.filter((w) => (w === 'mine' ? s.mine !== null || s.workspace === 'mine' : w === 'all' || visibleTabIds({ ...s, workspace: w }, all).length > 1));
+};
+
 /** The workspace as a button, its choices in a menu: each discipline with tabs in this edition, all, the user's own once made; then Customise…. */
 export function WorkspaceSwitch() {
   const s = useInterface();
-  const all = ribbonTabs();
-  const offered = WORKSPACE_IDS.filter((w) => (w === 'mine' ? s.mine !== null || s.workspace === 'mine' : w === 'all' || visibleTabIds({ ...s, workspace: w }, all).length > 1));
+  const offered = offeredWorkspaces(s);
   const open = (e: React.MouseEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const items: MenuItem[] = offered.map((w) => ({ label: WORKSPACE_LABELS[w], checked: s.workspace === w, onSelect: () => chooseWorkspace(w as WorkspaceId) }));

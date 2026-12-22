@@ -31,15 +31,33 @@ function Entry({ item, step, onRun }: { item: MenuItem; step: string | null; onR
   );
 }
 
+/** What a menu lists for this edition and this participant. */
+export function useMenuGroups(menu: MenuId): MenuItem[][] {
+  const role = useShare((s) => s.welcome?.role);
+  return menuGroups(menu, isGuest() ? (role === 'editor' ? 'editor' : 'viewer') : 'host');
+}
+
+/** A menu's entries, its groups apart: under its button, or in File's submenu (Clean). */
+export function MenuEntries({ groups, onRun }: { groups: MenuItem[][]; onRun: (f: () => unknown) => void }) {
+  useBindings();
+  const doc = useSession((s) => s.doc);
+  return (
+    <>
+      {groups.map((g, i) => (
+        <Fragment key={i}>
+          {i > 0 && <div className="menu-sep" role="separator" />}
+          {g.map((item) => <Entry key={item.id} item={item} onRun={onRun} step={item.id === 'app.undo' ? doc?.undoLabel ?? null : item.id === 'app.redo' ? doc?.redoLabel ?? null : null} />)}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 /** One menu of the top bar; hidden when the edition or the participant leaves it nothing. */
 export function TopMenu({ menu }: { menu: MenuId }) {
   const { open, set: setOpen, hover } = useMenuOpen(menu);
   const ref = useRef<HTMLDivElement>(null);
-  useBindings();
-  const doc = useSession((s) => s.doc);
-  const role = useShare((s) => s.welcome?.role);
-  const who = isGuest() ? (role === 'editor' ? 'editor' : 'viewer') : 'host';
-  const groups = menuGroups(menu, who);
+  const groups = useMenuGroups(menu);
   if (groups.length === 0) return null;
   const run = (f: () => unknown) => { setOpen(false); void f(); };
   const show = (on: boolean, focus = false) => { setOpen(on); if (on && focus) setTimeout(() => ref.current?.querySelector<HTMLElement>('[role="menuitem"]:not(:disabled)')?.focus(), 0); };
@@ -50,12 +68,7 @@ export function TopMenu({ menu }: { menu: MenuId }) {
       {open && (
         <div className="menu" role="menu" ref={ref} onMouseLeave={() => setOpen(false)}
           onKeyDown={moveFocus}>
-          {groups.map((g, i) => (
-            <Fragment key={i}>
-              {i > 0 && <div className="menu-sep" role="separator" />}
-              {g.map((item) => <Entry key={item.id} item={item} onRun={run} step={item.id === 'app.undo' ? doc?.undoLabel ?? null : item.id === 'app.redo' ? doc?.redoLabel ?? null : null} />)}
-            </Fragment>
-          ))}
+          <MenuEntries groups={groups} onRun={run} />
         </div>
       )}
     </span>

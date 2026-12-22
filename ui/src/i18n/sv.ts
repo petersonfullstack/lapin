@@ -20094,6 +20094,24 @@ export const SV: Record<string, string> = {
   "Add free elevation": "Lägg till fri fasad",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Ett vilplan: en sluten kontur (en rektangel) runt det; steget inuti är ett vilplan, oavsett djup", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Gräns: de två sidorna (en linje utan roll räknas som gräns). Sättsteg: från den ena sidan till den andra. Vilplan: en sluten kontur markerar ett vilplan; ett stort mellanrum mellan två sättsteg är också ett.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Avskalat",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Det väsentliga: Arkiv och flikarna på en rad, namngivna verktyg som ryms i fönstret, resten under Mer, snabbverktygen svävande.",
+  "Every control": "Alla kontroller",
+  "The essentials": "Det väsentliga",
+  "Saved layouts": "Sparade layouter",
+  "Layout name": "Layoutens namn",
+  "A layout has this name already. Replace it?": "Det finns redan en layout med det namnet. Ersätta den?",
+  "Layout saved.": "Layouten sparad.",
+  "Keep the interface as it is now under this name": "Behåll gränssnittet som det är nu under detta namn",
+  "Delete this saved layout?": "Ta bort denna sparade layout?",
+  "Save this layout…": "Spara denna layout…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Panelerna, menyfliksområdet, flikarna, verktygsfälten och textstorleken som de är nu, sparade under ett namn på den här datorn.",
+  "More controls": "Fler kontroller",
+  "level|Foundations": "Grunder",
+  "level|Ground floor": "Bottenvåning",
+  "level|First floor": "Våning 1",
+  "level|Floor {n}": "Våning {n}",
 };
 
 /** Phrases with a number or a name in them. */

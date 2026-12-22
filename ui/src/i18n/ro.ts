@@ -13871,6 +13871,24 @@ export const RO: Record<string, string> = {
   "Add free elevation": "Adaugă fațadă liberă",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Un podest: un contur închis (un dreptunghi) în jurul lui; treapta din interior este podest, oricât de adâncă ar fi", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Limită: cele două laturi (o linie fără rol se socotește limită). Contratreaptă: de la o latură la cealaltă. Podest: un contur închis marchează un podest; un spațiu mare între două contratrepte este tot un podest.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Simplă",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "Esențialul: File și filele pe un singur rând, uneltele cu nume cât încap în fereastră, restul sub Mai mult, uneltele rapide plutind.",
+  "Every control": "Toate comenzile",
+  "The essentials": "Esențialul",
+  "Saved layouts": "Aranjamente salvate",
+  "Layout name": "Numele aranjamentului",
+  "A layout has this name already. Replace it?": "Există deja un aranjament cu acest nume. Îl înlocuiți?",
+  "Layout saved.": "Aranjament salvat.",
+  "Keep the interface as it is now under this name": "Păstrează interfața așa cum e acum sub acest nume",
+  "Delete this saved layout?": "Ștergeți acest aranjament salvat?",
+  "Save this layout…": "Salvează acest aranjament…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Panourile, panglica, filele, barele de unelte și mărimea textului așa cum sunt acum, păstrate sub un nume pe acest calculator.",
+  "More controls": "Mai multe comenzi",
+  "level|Foundations": "Fundații",
+  "level|Ground floor": "Parter",
+  "level|First floor": "Etaj 1",
+  "level|Floor {n}": "Etaj {n}",
 };
 
 /** Phrases with a number or a name in them. */

@@ -16,7 +16,8 @@ import { assistantAvailable } from '../assistant/available';
 import { toggleGrid, toggleThinLines } from './display';
 import { setPrefs, usePrefs } from './prefs';
 import { toggleDynamicInput } from '../viewport/liveInput';
-import { chooseWorkspace, onInterfaceChange, useInterface, WORKSPACE_IDS, WORKSPACE_LABELS } from './interface';
+import { chooseWorkspace, firstCleanStart, onInterfaceChange, setInterface, useInterface, WORKSPACE_IDS, WORKSPACE_LABELS } from './interface';
+import { fitToClean, leaveClean } from './cleanLook';
 import { effectiveBindings, formatBinding, resolveAlias, resolveKeymap, useKeymap, type Binding, type CommandDef, type Keymap } from './shortcuts';
 import { anchorFor, setAnchor, stepAnchor } from '../platform/anchor';
 import { datumHere } from '../viewport/datum';
@@ -336,9 +337,12 @@ setAliasHook((text) => {
 onInterfaceChange((s, before) => {
   if (s.parts.panels !== before.parts.panels) applyPanelsPart(s.parts.panels, s.preset === 'compact' && before.preset !== 'compact' ? 260 : undefined);
   else if (s.preset === 'compact' && before.preset !== 'compact') applyPanelsPart(s.parts.panels, 260);
+  if (s.parts.chrome === 'clean' && before.parts.chrome !== 'clean') fitToClean();
+  else if (s.parts.chrome !== 'clean' && before.parts.chrome === 'clean') leaveClean();
 });
 {
   const s = useInterface.getState();
+  if (firstCleanStart) { setInterface(s); fitToClean(); }
   usePanels.setState({ railsHidden: s.parts.panels === 'hidden' });
   // The first start in Compact (the web build on a short window): its panels, until the user chooses.
   if (!s.chosen && s.preset === 'compact') applyPanelsPart(s.parts.panels, 260);

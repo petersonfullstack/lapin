@@ -20427,6 +20427,24 @@ export const JA: Record<string, string> = {
   "Add free elevation": "自由立面図を追加",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "踊り場：その周りの閉じた輪郭（長方形）。内側の踏面は奥行きにかかわらず踊り場になります", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "境界：2つの側辺（役割のない線も境界とみなす）。蹴上げ：一方の側辺から他方へ。踊り場：閉じた輪郭で踊り場を示します。2つの蹴上げの間の広い間隔も踊り場です。",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "シンプル",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "必要なものだけ：ファイルとタブを1行に、名前付きツールはウィンドウに収まる分だけ、残りは「その他」に、クイックツールは浮動表示。",
+  "Every control": "すべてのコントロール",
+  "The essentials": "必要なものだけ",
+  "Saved layouts": "保存したレイアウト",
+  "Layout name": "レイアウト名",
+  "A layout has this name already. Replace it?": "この名前のレイアウトは既にあります。置き換えますか？",
+  "Layout saved.": "レイアウトを保存しました。",
+  "Keep the interface as it is now under this name": "現在の画面をこの名前で保存します",
+  "Delete this saved layout?": "この保存したレイアウトを削除しますか？",
+  "Save this layout…": "このレイアウトを保存…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "パネル、リボン、タブ、ツールバー、文字サイズの現在の状態を、名前を付けてこのコンピューターに保存します。",
+  "More controls": "その他のコントロール",
+  "level|Foundations": "基礎",
+  "level|Ground floor": "1階",
+  "level|First floor": "2階",
+  "level|Floor {n}": "1階から{n}階上",
 };
 
 const S5_MESSAGES: [RegExp, (m: RegExpExecArray) => string][] = [

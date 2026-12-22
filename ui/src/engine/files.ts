@@ -25,7 +25,7 @@ import { fitAfterImport, poseKey, useCamera } from '../viewport/camera';
 import { forgetThumb, rememberThumb } from './recentThumbs';
 import { flushUserSettings } from '../app/userSettings';
 import { useCde } from './cdeServer';
-import { t } from '../i18n';
+import { t, useLang } from '../i18n';
 
 const FILTERS = [{ name: 'Lapin project', extensions: ['lapin'] }];
 /** What File → Open takes: a project, or a page Lapin exported for the browser with its project inside (decision 482). */
@@ -259,6 +259,19 @@ projectOpenedHooks.add(() => { if (useUi.getState().screen === 'start') enter();
 export interface NewStorey { name: string; elevation: number; height: number }
 
 /**
+ * The levels a new project starts with, named in the interface's language: those given, else the engine's own three
+ * (Lapin.Platform Session.NewProjectStoreys; none given for English, whose names they are).
+ */
+export function newProjectStoreys(given?: NewStorey[]): NewStorey[] | undefined {
+  if (useLang.getState().lang === 'en') return given;
+  const storeys = given?.length ? given : [{ name: 'Foundations', elevation: -1.5, height: 1.5 }, { name: 'Ground floor', elevation: 0, height: 3 }, { name: 'First floor', elevation: 3, height: 3 }];
+  return storeys.map((s) => {
+    const n = /^Floor (\d+)$/.exec(s.name)?.[1];
+    return { ...s, name: n ? t('Floor {n}', 'level').replace('{n}', n) : t(s.name, 'level') };
+  });
+}
+
+/**
  * A new project: the edition's levels, or a start screen template's (decision 261); without either, the project template
  * Preferences chose for new projects (decision 470), when it is still on this computer (`lapinDefault`: Lapin's own start
  * whatever was chosen). False when the user kept the open one.
@@ -283,7 +296,8 @@ export async function newProject(storeys?: NewStorey[], lapinDefault = false): P
   try {
     // The profile standards it offers, as the user chose for new projects (Preferences → Profiles; decision 457).
     const profileStandards = usePrefs.getState().newProjectProfileStandards;
-    const params = { ...(storeys?.length ? { storeys } : {}), ...(profileStandards ? { profileStandards } : {}) };
+    const named = newProjectStoreys(storeys);
+    const params = { ...(named?.length ? { storeys: named } : {}), ...(profileStandards ? { profileStandards } : {}) };
     await engine.call('project.new', Object.keys(params).length ? params : undefined);
     await applyNewProjectStandard();
     enter();

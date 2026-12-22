@@ -14039,6 +14039,24 @@ export const PT_PT: Record<string, string> = {
   "Add free elevation": "Adicionar alçado livre",
   // The stair by sketch's landings (in-app report #373).
   "A landing: a closed outline (a rectangle) round it; the tread inside is a landing, whatever its depth": "Um patamar: um contorno fechado (um retângulo) à sua volta; o cobertor no interior é um patamar, seja qual for a sua profundidade", "Boundary: the two sides (a line with no role counts as one). Riser: from one side to the other. Landing: a closed outline marks a landing; a wide gap between two risers is one too.": "Limite: os dois lados (uma linha sem função conta como limite). Espelho: de um lado ao outro. Patamar: um contorno fechado marca um patamar; um vão largo entre dois espelhos também é um.",
+  // The Clean interface and the saved layouts; a new project's levels.
+  "Clean": "Limpo",
+  "The essentials: File and the tabs on one row, named tools that fit the window with the rest under More, the quick tools floating.": "O essencial: Ficheiro e os separadores numa linha, ferramentas com nome que cabem na janela e o resto em Mais, as ferramentas rápidas a flutuar.",
+  "Every control": "Todos os controlos",
+  "The essentials": "O essencial",
+  "Saved layouts": "Disposições guardadas",
+  "Layout name": "Nome da disposição",
+  "A layout has this name already. Replace it?": "Já existe uma disposição com este nome. Substituir?",
+  "Layout saved.": "Disposição guardada.",
+  "Keep the interface as it is now under this name": "Guardar a interface como está agora com este nome",
+  "Delete this saved layout?": "Eliminar esta disposição guardada?",
+  "Save this layout…": "Guardar esta disposição…",
+  "The panels, the ribbon, the tabs, the toolbars and the text size as they are now, kept under a name on this computer.": "Os painéis, o friso, os separadores, as barras de ferramentas e o tamanho do texto como estão agora, guardados com um nome neste computador.",
+  "More controls": "Mais controlos",
+  "level|Foundations": "Fundações",
+  "level|Ground floor": "Rés-do-chão",
+  "level|First floor": "1.º andar",
+  "level|Floor {n}": "{n}.º andar",
 };
 const n = (count: string, one: string, many: string) => `${count} ${count === '1' ? one : many}`;
 
